@@ -6,6 +6,7 @@
 #include "transfer.h"
 #include "ThucPham.h"
 #include "menu.h"
+#include "MyVector.h"
 
 using namespace std;
 
@@ -85,7 +86,7 @@ void docfile(Dsphieunhap &ds, const string &filename)
 
     cout << "Doc file danh sach phieu nhap thanh cong! Tong so phieu: " << ds.soluongphieu << endl;
 }
-void Dsphieunhap::luuphieunhap(const string &filename)
+void luuphieunhap(Dsphieunhap &ds,const string &filename)
 {
     ofstream file(filename);
     if (!file.is_open())
@@ -93,9 +94,9 @@ void Dsphieunhap::luuphieunhap(const string &filename)
         cout << "[Lỗi] Không thể mở file chi tiết phiếu nhập để lưu!" << endl;
         return;
     }
-    for (int i = 0; i < this->getsoluongphieu(); i++)
+    for (int i = 0; i < ds.getsoluongphieu(); i++)
     {
-        Phieunhap &pn = this->getdsPN()[i];
+        Phieunhap &pn = ds.getdsPN()[i];
         string maphieu = pn.getmaphieu();
         MyVector<Chitietphieunhap> &chitietList = pn.getPN();
         for (int j = 0; j < chitietList.Size(); j++)
@@ -109,7 +110,7 @@ void Dsphieunhap::luuphieunhap(const string &filename)
     }
 
     file.close();
-    this->save_dsPN = 1;
+    ds.save_dsPN = 1;
     cout << "[OK] Lưu toàn bộ chi tiết phiếu nhập thành công!" << endl;
 }
 

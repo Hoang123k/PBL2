@@ -24,20 +24,22 @@ public:
     void setdsPN(const MyVector<Phieunhap> &);
 
     friend void docfile(Dsphieunhap &ds, const std::string &filename);
-     void luuphieunhap( const string &filename);
+    friend void luuphieunhap(Dsphieunhap &ds, const string &filename);
     friend void luufile(Dsphieunhap &ds, const std::string &filename);
 
     // Báo cáo và thống kế
     // Thống kê hàng nhập
-        // cost
-        friend long long TK_1thang(Dsphieunhap& ds);
-        friend long long TK_1ngay(Dsphieunhap& ds);
-        friend long long TK_khoangtg(Dsphieunhap& ds);
-        void max_PN();
-
+    // cost
+    friend long long TK_1thang(Dsphieunhap &ds);
+    friend long long TK_1ngay(Dsphieunhap &ds);
+    friend long long TK_khoangtg(Dsphieunhap &ds);
+    void max_PN();
+    void tk_ChiPhiNhap();
+    void tk_PhieuNhapMinMax();
+    void tk_TanSuatVaGiaTB();
 
     // Thống kê tồn kho
-    void canhbao_hsd(Kho& kho);
+    void canhbao_hsd(Kho &kho);
 
     // Thống kê nhà cung cấp
     void Tyle_Ncc(qlncc &n);
