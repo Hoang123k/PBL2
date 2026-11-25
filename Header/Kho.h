@@ -1,21 +1,22 @@
 #pragma once
 #include "Hanghoa.h"
-#include <vector>
+#include "MyVector.h"
 #include <memory>
 #include <string>
 
 class Kho {
 private:
     int soluonghang;
-    std::vector<std::unique_ptr<Hanghoa>> kho;
+    MyVector<std::unique_ptr<Hanghoa>> kho;
 public:
     bool save_kho = 1;
+    bool sort_Ma = 0;
     Kho();
     ~Kho();
 
     // GETTER
     int& getsoluonghang()  ;
-    std::vector<std::unique_ptr<Hanghoa>>& getkho()  ;
+    MyVector<std::unique_ptr<Hanghoa>>& getkho()  ;
 
     // SETTER
     void setsoluonghang(const int&);
@@ -37,12 +38,12 @@ public:
     void update();
 
     // sort
-    void sortByMaHang(std::vector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
-    void sortByTenHang(std::vector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
-    void sortByLoaiHang(std::vector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
-    void sortByDonViTinh(std::vector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
-    void sortBySoLuong(std::vector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
-    void sortByDonGia(std::vector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByMaHang(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByTenHang(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByLoaiHang(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByDonViTinh(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortBySoLuong(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByDonGia(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
     // search
     int  searchByMaHang(const std::string& ma) const;
     void searchByTenHang(const std::string& ten) const;

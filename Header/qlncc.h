@@ -1,14 +1,15 @@
 #pragma once
 #include "Ncc.h"
-#include <vector>
+#include "MyVector.h"
 #include <memory>
 #include <string>
 
 class qlncc
 {
     int soluong_ncc;
-    std::vector<std::unique_ptr<Ncc>> ql_ncc;
+    MyVector<std::unique_ptr<Ncc>> ql_ncc;
 public:
+    bool sort_ma = 0;
     bool save_Ncc = 1;
     qlncc();
     ~qlncc();
@@ -19,7 +20,7 @@ public:
 
     // Getter
     int& getsoluongncc();
-    std::vector<std::unique_ptr<Ncc>>& getql_ncc();
+    MyVector<std::unique_ptr<Ncc>>& getql_ncc();
 
     // Setter
     void setsoluongncc(const int& sl);
@@ -32,9 +33,9 @@ public:
     void update();
 
     // sort
-    void sortByMaNCC(std::vector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
-    void sortByTenNCC(std::vector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
-    void sortByLoaiNCC(std::vector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
+    void sortByMaNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
+    void sortByTenNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
+    void sortByLoaiNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
     // search
     int searchByMaNCC(const std::string &ma) const;
     void searchByTenNCC(const std::string &ten) const;

@@ -5,6 +5,7 @@
 #include "Dsphieunhap.h"
 #include "transfer.h"
 #include "ThucPham.h"
+#include "menu.h"
 
 using namespace std;
 
@@ -17,7 +18,7 @@ int &Dsphieunhap::getsoluongphieu()
 {
     return this->soluongphieu;
 }
-vector<Phieunhap> &Dsphieunhap::getdsPN()
+MyVector<Phieunhap> &Dsphieunhap::getdsPN()
 {
     return this->dsPN;
 }
@@ -27,7 +28,7 @@ void Dsphieunhap::setsoluongphieu(const int &sl)
 {
     this->soluongphieu = sl;
 }
-void Dsphieunhap::setdsPN(const vector<Phieunhap> &ds)
+void Dsphieunhap::setdsPN(const MyVector<Phieunhap> &ds)
 {
     this->dsPN = ds;
 }
@@ -75,10 +76,16 @@ void docfile(Dsphieunhap &ds, const string &filename)
         ds.dsPN.push_back(temp);
     }
 
-    ds.soluongphieu = ds.dsPN.size();
+    ds.soluongphieu = ds.dsPN.Size();
+    if (ds.getsoluongphieu() > 0)
+    {
+        ds.sortByMaPhieu(ds.getdsPN(), 0, ds.getsoluongphieu() - 1);
+        ds.save_dsPN = 1;
+    }
+
     cout << "Doc file danh sach phieu nhap thanh cong! Tong so phieu: " << ds.soluongphieu << endl;
 }
-void luuphieunhap(Dsphieunhap &ds, const string &filename)
+void Dsphieunhap::luuphieunhap(const string &filename)
 {
     ofstream file(filename);
     if (!file.is_open())
@@ -86,12 +93,12 @@ void luuphieunhap(Dsphieunhap &ds, const string &filename)
         cout << "[Lỗi] Không thể mở file chi tiết phiếu nhập để lưu!" << endl;
         return;
     }
-    for (int i = 0; i < ds.getsoluongphieu(); i++)
+    for (int i = 0; i < this->getsoluongphieu(); i++)
     {
-        Phieunhap &pn = ds.getdsPN()[i];
+        Phieunhap &pn = this->getdsPN()[i];
         string maphieu = pn.getmaphieu();
-        vector<Chitietphieunhap> &chitietList = pn.getPN();
-        for (size_t j = 0; j < chitietList.size(); j++)
+        MyVector<Chitietphieunhap> &chitietList = pn.getPN();
+        for (int j = 0; j < chitietList.Size(); j++)
         {
             file << maphieu << "|"
                  << chitietList[j].getmahang() << "|"
@@ -102,7 +109,7 @@ void luuphieunhap(Dsphieunhap &ds, const string &filename)
     }
 
     file.close();
-    ds.save_dsPN = 1;
+    this->save_dsPN = 1;
     cout << "[OK] Lưu toàn bộ chi tiết phiếu nhập thành công!" << endl;
 }
 
@@ -128,7 +135,7 @@ void luufile(Dsphieunhap &ds, const string &filename)
 long long TK_1thang(Dsphieunhap &ds)
 {
     long long cost = 0;
-    for (size_t i = 0; i < ds.dsPN.size(); i++)
+    for (int i = 0; i < ds.dsPN.Size(); i++)
     {
         cost += cost_PN(ds.getdsPN()[i]);
     }
@@ -137,7 +144,7 @@ long long TK_1thang(Dsphieunhap &ds)
 
 void Dsphieunhap::max_PN()
 {
-    if (this->dsPN.size() == 0)
+    if (this->dsPN.Size() == 0)
     {
         cout << "Danh sách phiếu nhập rỗng" << endl;
         return;
@@ -145,8 +152,8 @@ void Dsphieunhap::max_PN()
     long long max = 0;
     Phieunhap p;
     long long temp;
-    vector<size_t> ds_index;
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+    MyVector<int> ds_index;
+    for (int i = 0; i < this->dsPN.Size(); i++)
     {
         temp = cost_PN(this->getdsPN()[i]);
         if (max < temp)
@@ -154,20 +161,20 @@ void Dsphieunhap::max_PN()
             max = temp;
         }
     }
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+    for (int i = 0; i < this->dsPN.Size(); i++)
     {
         if (max == cost_PN(this->dsPN[i]))
             ds_index.push_back(i);
     }
     cout << "Phiếu nhập có giá trị cao nhất: " << this->dsPN[ds_index[0]].getmaphieu();
-    if (ds_index.size() == 1)
+    if (ds_index.Size() == 1)
     {
         cout << endl;
         return;
     }
     else
     {
-        for (size_t i = 1; i < ds_index.size(); i++)
+        for (int i = 1; i < ds_index.Size(); i++)
         {
             cout << ", " << this->dsPN[ds_index[i]].getmaphieu();
         }
@@ -177,7 +184,7 @@ void Dsphieunhap::max_PN()
 void Dsphieunhap::show() const
 {
     cout << string(50, '=') << endl;
-    cout << "DANH SACH PHIEU NHAP (Tong so phieu: " << dsPN.size() << ")" << endl;
+    cout << "DANH SACH PHIEU NHAP (Tong so phieu: " << dsPN.Size() << ")" << endl;
     cout << string(50, '-') << endl;
     cout << left
          << setw(12) << "Ma phieu"
@@ -185,7 +192,7 @@ void Dsphieunhap::show() const
          << setw(12) << "So luong" << endl;
     cout << string(50, '-') << endl;
 
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+    for (int i = 0; i < this->dsPN.Size(); i++)
     {
         cout << left
              << setw(12) << this->dsPN[i].getmaphieu()
@@ -203,15 +210,38 @@ bool Dsphieunhap::check_date(const Date &date)
 }
 int Dsphieunhap::get_index_maphieu(string ma)
 {
+    if (this->dsPN.empty())
+        return -1;
+
     ma = toUpperString(ma);
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+
+    if (this->sort_ma)
+    {
+        int left = 0;
+        int right = static_cast<int>(this->getdsPN().Size()) - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+            string midMa = this->dsPN[mid].getmaphieu();
+
+            if (midMa == ma)
+                return mid;
+            else if (midMa < ma)
+                left = mid + 1;
+            else
+                right = mid - 1;
+        }
+        return -1;
+    }
+
+    for (int i = 0; i < static_cast<int>(this->getdsPN().Size()); i++)
     {
         if (this->dsPN[i].getmaphieu() == ma)
             return i;
     }
     return -1;
 }
-
 void Dsphieunhap::add(Kho &kho, qlncc &ncc)
 {
     cout << "\n================ THÊM PHIẾU NHẬP MỚI ================" << endl;
@@ -262,6 +292,7 @@ void Dsphieunhap::add(Kho &kho, qlncc &ncc)
     temp.add_nhh(soluong, kho, ncc, this);
     this->dsPN.push_back(temp);
     soluongphieu++;
+    this->sortByMaPhieu(this->dsPN, 0, this->dsPN.Size() -1);
     this->save_dsPN = 0;
     cout << "[OK] Thêm phiếu nhập " << temp.getmaphieu() << " thành công." << endl;
 }
@@ -282,7 +313,8 @@ void Dsphieunhap::update()
         if (this->get_index_maphieu(ma) == -1)
         {
             cout << "[Lỗi] Mã phiếu không tồn tại" << endl;
-            continue;
+            stop_display();
+            return;
         }
         break;
     }
@@ -301,7 +333,7 @@ void Dsphieunhap::update()
     }
 }
 // sort
-void Dsphieunhap::sortByMaPhieu(vector<Phieunhap> &ds, int low, int high)
+void Dsphieunhap::sortByMaPhieu(MyVector<Phieunhap> &ds, int low, int high)
 {
     if (low < high)
     {
@@ -319,6 +351,7 @@ void Dsphieunhap::sortByMaPhieu(vector<Phieunhap> &ds, int low, int high)
         int pi = i + 1;
         sortByMaPhieu(ds, low, pi - 1);
         sortByMaPhieu(ds, pi + 1, high);
+        this->sort_ma = 1;
         this->save_dsPN = 0;
     }
 }
@@ -330,7 +363,7 @@ static string toLowerCase_DS(string str)
     }
     return str;
 }
-void Dsphieunhap::sortBySoLuong(vector<Phieunhap> &ds, int low, int high)
+void Dsphieunhap::sortBySoLuong(MyVector<Phieunhap> &ds, int low, int high)
 {
     if (low < high)
     {
@@ -355,7 +388,7 @@ void Dsphieunhap::searchByMaPhieu(const string &ma) const
 {
     bool found = false;
     string searchMa = toLowerCase_DS(ma);
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+    for (int i = 0; i < this->dsPN.Size(); i++)
     {
         string currentMa = toLowerCase_DS(this->dsPN[i].getmaphieu());
         if (currentMa.find(searchMa) != string::npos)
@@ -377,7 +410,7 @@ void Dsphieunhap::searchByNgayNhap(Date &ngay) const
 {
     bool found = false;
     string searchNgay = Date_to_string(ngay);
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+    for (int i = 0; i < this->dsPN.Size(); i++)
     {
         string currentNgay = Date_to_string(this->dsPN[i].getngay());
         if (currentNgay.find(searchNgay) != string::npos)
@@ -404,7 +437,7 @@ void Dsphieunhap::deleteByMaPhieu(const string &ma)
         if (it->getmaphieu() == ma_upper)
         {
             it = this->dsPN.erase(it);
-            this->soluongphieu = static_cast<int>(this->dsPN.size());
+            this->soluongphieu = static_cast<int>(this->dsPN.Size());
             found = true;
             this->save_dsPN = 0;
             cout << "[OK] Đã xóa phiếu nhập mã '" << ma_upper << "' thành công!\n";
@@ -423,9 +456,9 @@ void Dsphieunhap::deleteByMaPhieu(const string &ma)
 long long Dsphieunhap::tong_gtri_ncc(const string &ma)
 {
     long long gtri = 0;
-    for (size_t i = 0; i < this->dsPN.size(); i++)
+    for (int i = 0; i < this->dsPN.Size(); i++)
     {
-        for (size_t j = 0; j < this->dsPN[i].getPN().size(); j++)
+        for (int j = 0; j < this->dsPN[i].getPN().Size(); j++)
         {
             if (this->dsPN[i].getPN()[j].getmancc() == ma)
                 gtri += this->dsPN[i].getPN()[j].thanhtien();
@@ -437,12 +470,12 @@ long long Dsphieunhap::tong_gtri_ncc(const string &ma)
 void Dsphieunhap::ncc_biggest(qlncc &n)
 {
 
-    if (this->dsPN.size() == 0)
+    if (this->dsPN.Size() == 0)
     {
         cout << "Danh sách phiếu nhập rỗng" << endl;
         return;
     }
-    vector<int> ds_index;
+    MyVector<int> ds_index;
     long long max = 0;
     int index = -1;
     for (int i = 0; i < n.getsoluongncc(); i++)
@@ -464,7 +497,7 @@ void Dsphieunhap::ncc_biggest(qlncc &n)
         if (max == this->tong_gtri_ncc(n.getql_ncc()[i]->getmancc()) && i != index)
             ds_index.push_back(i);
     }
-    if (ds_index.size() == 1)
+    if (ds_index.Size() == 1)
     {
         cout << "Nhà cung cấp lớn nhất: " << endl;
         cout << left << setw(10) << "Mã NCC: "
@@ -481,7 +514,7 @@ void Dsphieunhap::ncc_biggest(qlncc &n)
     cout << left << setw(10) << "Mã NCC: "
          << setw(32) << "Tên NCC: "
          << setw(15) << "Mã số thuế: " << endl;
-    for (size_t i = 0; i < ds_index.size(); i++)
+    for (int i = 0; i < ds_index.Size(); i++)
     {
         cout << left << setw(10) << n.getql_ncc()[ds_index[i]]->getmancc()
              << setw(32) << n.getql_ncc()[ds_index[i]]->gettenncc()
@@ -500,7 +533,7 @@ void Dsphieunhap::Tyle_Ncc(qlncc &n)
     }
     int TN = 0, QT = 0;
     long long gtri_TN = 0, gtri_QT = 0;
-    for (size_t i = 0; i < n.getql_ncc().size(); i++)
+    for (int i = 0; i < n.getql_ncc().Size(); i++)
     {
         if (n.getql_ncc()[i]->getloai() == "TN")
         {
@@ -530,7 +563,7 @@ void Dsphieunhap::canhbao_hsd(Kho &kho)
     cin >> date;
 
     bool co_canh_bao = false;
-    for (size_t i = 0; i < kho.getkho().size(); i++)
+    for (int i = 0; i < kho.getkho().Size(); i++)
     {
         ThucPham *temp = dynamic_cast<ThucPham *>(kho.getkho()[i].get());
         if (temp == nullptr)

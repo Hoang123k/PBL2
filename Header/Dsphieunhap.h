@@ -1,29 +1,30 @@
 #pragma once
 #include <string>
-#include <vector>
+#include "MyVector.h"
 #include "Phieunhap.h"
 
 class Dsphieunhap
 {
 private:
     int soluongphieu;
-    std::vector<Phieunhap> dsPN;
+    MyVector<Phieunhap> dsPN;
 
 public:
     bool save_dsPN = 1;
+    bool sort_ma = 0;
     Dsphieunhap();
     ~Dsphieunhap();
 
     // Getter
     int &getsoluongphieu();
-    std::vector<Phieunhap> &getdsPN();
+    MyVector<Phieunhap> &getdsPN();
 
     // setter
     void setsoluongphieu(const int &);
-    void setdsPN(const std::vector<Phieunhap> &);
+    void setdsPN(const MyVector<Phieunhap> &);
 
     friend void docfile(Dsphieunhap &ds, const std::string &filename);
-    friend void luuphieunhap(Dsphieunhap &ds, const string &filename);
+     void luuphieunhap( const string &filename);
     friend void luufile(Dsphieunhap &ds, const std::string &filename);
 
     // Báo cáo và thống kế
@@ -53,9 +54,9 @@ public:
     // update
     void update();
     // sort
-    void sortByMaPhieu(std::vector<Phieunhap> &ds, int low, int high);
-    void sortByNgayNhap(std::vector<Phieunhap> &ds, int low, int high);
-    void sortBySoLuong(std::vector<Phieunhap> &ds, int low, int high);
+    void sortByMaPhieu(MyVector<Phieunhap> &ds, int low, int high);
+    void sortByNgayNhap(MyVector<Phieunhap> &ds, int low, int high);
+    void sortBySoLuong(MyVector<Phieunhap> &ds, int low, int high);
 
     // find
     void searchByMaPhieu(const std::string &ma) const;

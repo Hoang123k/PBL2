@@ -27,7 +27,7 @@ inline int stringToINT(const string &str)
 
 inline string toUpperString(string str)
 {
-    for (size_t i = 0; i < str.length(); i++)
+    for (int i = 0; i < int(str.length()); i++)
     {
         str[i] = toupper(static_cast<unsigned char>(str[i]));
     }
@@ -36,7 +36,7 @@ inline string toUpperString(string str)
 
 inline string toLowerString(string str)
 {
-    for (size_t i = 0; i < str.length(); i++)
+    for (int i = 0; i < int(str.length()); i++)
     {
         str[i] = tolower(static_cast<unsigned char>(str[i]));
     }

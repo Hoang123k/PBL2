@@ -35,7 +35,7 @@ inline void DsPN_function(Dsphieunhap &ds, Kho &kho, qlncc &ncc, int &choice4)
                 stop_display();
                 continue;
             }
-            int n = static_cast<int>(ds.getdsPN().size()) - 1;
+            int n = static_cast<int>(ds.getdsPN().Size()) - 1;
 
             switch (subchoice)
             {

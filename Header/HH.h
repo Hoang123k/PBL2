@@ -21,11 +21,11 @@ inline void HH_function(Kho &kho1, int choice1)
         //     kho1.add();
         //     break;
 
-    case 3:
+    case 2:
         clear_display();
         kho1.update();
         break;
-    case 4:
+    case 3:
         while (true)
         {
             clear_display();
@@ -40,27 +40,27 @@ inline void HH_function(Kho &kho1, int choice1)
             {
             case 1:
                 kho1.sortByMaHang(kho1.getkho(), 0,
-                                  static_cast<int>(kho1.getkho().size()) - 1);
+                                  static_cast<int>(kho1.getkho().Size()) - 1);
                 break;
             case 2:
                 kho1.sortByTenHang(kho1.getkho(), 0,
-                                   static_cast<int>(kho1.getkho().size()) - 1);
+                                   static_cast<int>(kho1.getkho().Size()) - 1);
                 break;
             case 3:
                 kho1.sortByLoaiHang(kho1.getkho(), 0,
-                                    static_cast<int>(kho1.getkho().size()) - 1);
+                                    static_cast<int>(kho1.getkho().Size()) - 1);
                 break;
             case 4:
                 kho1.sortByDonViTinh(kho1.getkho(), 0,
-                                     static_cast<int>(kho1.getkho().size()) - 1);
+                                     static_cast<int>(kho1.getkho().Size()) - 1);
                 break;
             case 5:
                 kho1.sortBySoLuong(kho1.getkho(), 0,
-                                   static_cast<int>(kho1.getkho().size()) - 1);
+                                   static_cast<int>(kho1.getkho().Size()) - 1);
                 break;
             case 6:
                 kho1.sortByDonGia(kho1.getkho(), 0,
-                                  static_cast<int>(kho1.getkho().size()) - 1);
+                                  static_cast<int>(kho1.getkho().Size()) - 1);
                 break;
             case 0:
                 return;
@@ -73,7 +73,7 @@ inline void HH_function(Kho &kho1, int choice1)
             break;
         }
         break;
-    case 5:
+    case 4:
         while (true)
         {
             clear_display();
@@ -137,19 +137,20 @@ inline void HH_function(Kho &kho1, int choice1)
             break;
         }
         break;
-    // case 6:
-    // {
-    //      string mahang;
-    //      cout << "Nhập mã hàng cần xóa: ";
-    //      getline( cin, mahang);
-    //     kho1.deleteByMaHang(mahang);
-    //     break;
-    // }
-    case 7:
+    case 5:
+    {
+        clear_display();
+        string mahang;
+        cout << "Nhập mã hàng cần xóa: ";
+        getline(cin, mahang);
+        kho1.deleteByMaHang(mahang);
+        break;
+    }
+    case 6:
         clear_display();
         kho1.thanhtien();
         break;
-    case 8:
+    case 7:
         clear_display();
         luufile(kho1, "Data\\kho.txt");
         kho1.save_kho = 1;

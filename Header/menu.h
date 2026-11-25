@@ -28,13 +28,12 @@ inline void menu_HH()
     cout << "           QUẢN LÝ HÀNG HÓA TRONG KHO         " << endl;
     cout << "==============================================" << endl;
     cout << " 1. Xuất danh sách hàng hóa" << endl;
-    cout << " 2. Thêm vào kho" << endl;
-    cout << " 3. Cập nhật thông tin" << endl;
-    cout << " 4. Sắp xếp" << endl;
-    cout << " 5. Tìm kiếm" << endl;
-    cout << " 6. Xóa" << endl;
-    cout << " 7. Tính thành tiền" << endl;
-    cout << " 8. Lưu vào file" << endl;
+    cout << " 2. Cập nhật thông tin" << endl;
+    cout << " 3. Sắp xếp" << endl;
+    cout << " 4. Tìm kiếm" << endl;
+    cout << " 5. Xóa" << endl;
+    cout << " 6. Tính thành tiền" << endl;
+    cout << " 7. Lưu vào file" << endl;
     cout << " 0. Quay về màn hình chính" << endl;
     cout << "==============================================" << endl;
 }
@@ -76,6 +75,7 @@ inline void menu_NCC()
     cout << " 4. Sắp xếp" << endl;
     cout << " 5. Tìm kiếm" << endl;
     cout << " 6. Xóa" << endl;
+    cout << " 7. Lưu file(ncc.txt)"<< endl;
     cout << " 0. Quay về menu chính" << endl;
     cout << "==============================================" << endl;
 }

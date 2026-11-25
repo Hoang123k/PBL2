@@ -2,7 +2,7 @@
 #include <fstream>
 #include <sstream>
 #include <iomanip>
-#include <vector>
+#include "MyVector.h"
 #include <memory>
 #include "Phieunhap.h"
 #include "Dsphieunhap.h"
@@ -31,7 +31,7 @@ int Phieunhap::getsoluong() const
 {
     return this->soluonghh;
 }
-vector<Chitietphieunhap> &Phieunhap::getPN()
+MyVector<Chitietphieunhap> &Phieunhap::getPN()
 {
     return this->PN;
 }
@@ -49,7 +49,7 @@ void Phieunhap::setsoluong(int soluong)
 {
     this->soluonghh = soluong;
 }
-void Phieunhap::setPN(const vector<Chitietphieunhap> &PN)
+void Phieunhap::setPN(const MyVector<Chitietphieunhap> &PN)
 {
     this->PN = PN;
 }
@@ -121,7 +121,7 @@ void luufile(Phieunhap &pn, const string &filename)
 long long cost_PN(Phieunhap &pn)
 {
     long long cost = 0;
-    for (size_t i = 0; i < pn.PN.size(); i++)
+    for (int i = 0; i < pn.PN.Size(); i++)
     {
         cost += pn.getPN()[i].thanhtien();
     }
@@ -141,7 +141,7 @@ void Phieunhap::show() const
          << setw(25) << "Thành Tiền" << endl;
     cout << string(65, '-') << endl;
 
-    for (size_t i = 0; i < this->PN.size(); i++)
+    for (int i = 0; i < this->PN.Size(); i++)
     {
         this->PN[i].show();
     }
@@ -151,7 +151,7 @@ void Phieunhap::show() const
 // them
 int Phieunhap::check_mahang_ncc(const string mahang, const string mancc)
 {
-    for (size_t i = 0; i < this->PN.size(); i++)
+    for (int i = 0; i < this->PN.Size(); i++)
     {
         if (this->PN[i].getmahang() == mahang && this->PN[i].getmancc() == mancc)
             return i;
@@ -197,7 +197,8 @@ bool Phieunhap::add_1hh(Kho &kho, qlncc &ncc, Dsphieunhap *ds)
         {
             cout << "Nhập mã nhà cung cấp: ";
             getline(cin, mancc);
-            if (toUpperString(mancc).empty())
+            mancc = toUpperString(mancc);
+            if (mancc.empty())
             {
                 cout << "[Lỗi] Mã nhà cung cấp không được để trống.\n";
                 continue;
@@ -337,7 +338,7 @@ bool Phieunhap::add_1hh(Kho &kho, qlncc &ncc, Dsphieunhap *ds)
         }
         dongia = kho.getkho()[kho.searchByMaHang(mahang)]->getdongia();
         this->PN.push_back(Chitietphieunhap(mahang, mancc, soluong, dongia));
-        this->soluonghh = static_cast<int>(this->PN.size());
+        this->soluonghh = static_cast<int>(this->PN.Size());
 
         if (idx_hh_kho != -1)
         {
@@ -350,7 +351,7 @@ bool Phieunhap::add_1hh(Kho &kho, qlncc &ncc, Dsphieunhap *ds)
             int index_1 = ds->get_index_maphieu(this->getmaphieu());
             if (index_1 != -1)
             {
-                ds->getdsPN()[index_1].setsoluong(static_cast<int>(this->PN.size()));
+                ds->getdsPN()[index_1].setsoluong(static_cast<int>(this->PN.Size()));
             }
         }
         this->save_PN = 0;
@@ -369,7 +370,7 @@ void Phieunhap::add_nhh(const int &n, Kho &kho, qlncc &ncc, Dsphieunhap *ds)
     }
     cout << "[OK] Thêm " << n << " hàng hóa vào phiếu nhập " << this->getmaphieu() << " thành công" << endl;
 }
-void Phieunhap::sortByMaHang(vector<Chitietphieunhap> &PN, int low, int high)
+void Phieunhap::sortByMaHang(MyVector<Chitietphieunhap> &PN, int low, int high)
 {
     if (low < high)
     {
@@ -390,7 +391,7 @@ void Phieunhap::sortByMaHang(vector<Chitietphieunhap> &PN, int low, int high)
         this->save_PN = 0;
     }
 }
-void Phieunhap::sortByMaNCC(vector<Chitietphieunhap> &PN, int low, int high)
+void Phieunhap::sortByMaNCC(MyVector<Chitietphieunhap> &PN, int low, int high)
 {
     if (low < high)
     {
@@ -411,7 +412,7 @@ void Phieunhap::sortByMaNCC(vector<Chitietphieunhap> &PN, int low, int high)
         this->save_PN = 0;
     }
 }
-void Phieunhap::sortBySoLuong(vector<Chitietphieunhap> &PN, int low, int high)
+void Phieunhap::sortBySoLuong(MyVector<Chitietphieunhap> &PN, int low, int high)
 {
     if (low < high)
     {
@@ -432,7 +433,7 @@ void Phieunhap::sortBySoLuong(vector<Chitietphieunhap> &PN, int low, int high)
         this->save_PN = 0;
     }
 }
-void Phieunhap::sortByDonGia(vector<Chitietphieunhap> &PN, int low, int high)
+void Phieunhap::sortByDonGia(MyVector<Chitietphieunhap> &PN, int low, int high)
 {
     if (low < high)
     {
@@ -466,8 +467,8 @@ void Phieunhap::update(Kho &kho, qlncc &ql)
     getline(cin, mahang);
     mahang = toUpperString(mahang);
 
-    size_t index = -1;
-    for (size_t i = 0; i < this->PN.size(); i++)
+    int index = -1;
+    for (int i = 0; i < this->PN.Size(); i++)
     {
         if (this->PN[i].getmahang() == mahang)
         {
@@ -593,8 +594,8 @@ void Phieunhap::deleteByMaHang(const string &mahang, Kho &kho, Dsphieunhap &ds)
         }
 
         string ma_upper = toUpperString(mahang);
-        size_t index = -1;
-        for (size_t i = 0; i < this->PN.size(); i++)
+        int index = -1;
+        for (int i = 0; i < this->PN.Size(); i++)
         {
             if (this->PN[i].getmahang() == ma_upper)
             {
@@ -617,7 +618,7 @@ void Phieunhap::deleteByMaHang(const string &mahang, Kho &kho, Dsphieunhap &ds)
         }
 
         this->PN.erase(this->PN.begin() + index);
-        this->soluonghh = static_cast<int>(this->PN.size());
+        this->soluonghh = static_cast<int>(this->PN.Size());
         if (ds.get_index_maphieu(this->getmaphieu()) != -1)
             ds.getdsPN()[ds.get_index_maphieu(this->getmaphieu())].setsoluong(ds.getdsPN()[ds.get_index_maphieu(this->getmaphieu())].getsoluong() - 1);
     
@@ -643,7 +644,7 @@ void Phieunhap::searchByMaHang(const string &ma) const
     bool found = false;
     string searchMa = toLowerCase_PN(ma);
 
-    for (size_t i = 0; i < this->PN.size(); i++)
+    for (int i = 0; i < this->PN.Size(); i++)
     {
         string currentMa = toLowerCase_PN(this->PN[i].getmahang());
 

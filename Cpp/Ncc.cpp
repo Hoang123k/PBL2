@@ -52,8 +52,15 @@ void Ncc::nhap_thong_tin()
         cout << "Nhập số điện thoại: ";
         getline(cin, this->sdtncc);
         if (!this->sdtncc.empty())
-            break;
-        cout << "[Lỗi] SĐT NCC rỗng" << endl;
+        {
+            if(this->loaincc == "TN")
+            {
+                if(this->sdtncc.size() == 10) break;
+                else cout << "[Lỗi] SĐT NCC trong nước phải là 10 số" << endl;
+            }
+            else break;
+        }
+        else cout << "[Lỗi] SĐT NCC rỗng" << endl;
     }
     while(true){
         cout << "Nhập mã số thuế: ";

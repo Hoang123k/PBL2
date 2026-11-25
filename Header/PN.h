@@ -68,7 +68,7 @@ inline void PN_function(Phieunhap &pn, Kho &kho, qlncc &ncc, Dsphieunhap *ds, in
                 stop_display();
                 continue;
             }
-            int n = static_cast<int>(pn.getPN().size()) - 1;
+            int n = static_cast<int>(pn.getPN().Size()) - 1;
             switch (sort_subchoice)
             {
             case 0:
@@ -114,8 +114,8 @@ inline void PN_function(Phieunhap &pn, Kho &kho, qlncc &ncc, Dsphieunhap *ds, in
         break;
     }
     case 7:
-        luufile(pn, "Data\\phieunhap.txt");
-        break;
+    {
+    }
     case 0:
     {
         char luu;

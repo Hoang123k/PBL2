@@ -24,7 +24,7 @@ void Kho::show() const
          << setw(10) << "Đơn giá"
          << setw(15) << "Thuộc tính" << endl;
     cout << string(99, '-') << endl;
-    for (size_t i = 0; i < this->kho.size(); i++)
+    for (int i = 0; i < this->kho.Size(); i++)
     {
         this->kho[i]->show();
     }
@@ -71,7 +71,12 @@ void docfile(Kho &k, const string &filename)
             k.kho.push_back(make_unique<VatTu>(toUpperString(mahang), tenhang, loaihang, donvitinh, soluong, dongia, thuoctinh));
         }
     }
-    k.soluonghang = k.kho.size();
+    k.soluonghang = k.kho.Size();
+    if (k.soluonghang > 0)
+    {
+        k.sortByMaHang(k.kho, 0, k.soluonghang - 1);
+        k.save_kho = 1;
+    }
     cout << "Đọc file hàng hóa thành công!" << endl;
 }
 void luufile(Kho &k, const string &filename)
@@ -82,7 +87,7 @@ void luufile(Kho &k, const string &filename)
         cout << "[Lỗi]Không thể mở file: " << filename << endl;
         return;
     }
-    for (size_t i = 0; i < k.kho.size(); i++)
+    for (int i = 0; i < k.kho.Size(); i++)
     {
         file << toUpperString(k.kho[i]->getmahang()) << "|"
              << k.kho[i]->gettenhang() << "|"
@@ -99,7 +104,7 @@ void luufile(Kho &k, const string &filename)
 
 bool Kho::check_ma(const string ma)
 {
-    for (size_t i = 0; i < this->kho.size(); i++)
+    for (int i = 0; i < this->kho.Size(); i++)
     {
         if (toUpperString(ma) == this->kho[i]->getmahang())
         {
@@ -110,7 +115,7 @@ bool Kho::check_ma(const string ma)
 }
 bool Kho::check_ten(const string ten)
 {
-    for (size_t i = 0; i < kho.size(); i++)
+    for (int i = 0; i < kho.Size(); i++)
     {
         if (ten == kho[i]->gettenhang())
         {
@@ -146,13 +151,14 @@ void Kho::add(const string &mahang)
     hh->setsoluong(0);
     hh->setloaihang(loai == 1 ? "TP" : "VT");
     this->kho.push_back(move(hh));
-    this->soluonghang = static_cast<int>(this->kho.size());
+    this->soluonghang = static_cast<int>(this->kho.Size());
+    this->sortByMaHang(this->kho, 0, this->soluonghang - 1);
     this->save_kho = 0;
     cout << "[OK] Đã tạo mặt hàng \"" << mahang << "\" trong kho.\n";
 }
 // sort
 
-void Kho::sortByMaHang(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
+void Kho::sortByMaHang(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
 {
     if (low < high)
     {
@@ -171,9 +177,10 @@ void Kho::sortByMaHang(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
         sortByMaHang(kho, low, pi - 1);
         sortByMaHang(kho, pi + 1, high);
     }
+    this->sort_Ma = 1;
     this->save_kho = 0;
 }
-void Kho::sortByTenHang(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
+void Kho::sortByTenHang(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
 {
     if (low < high)
     {
@@ -192,9 +199,10 @@ void Kho::sortByTenHang(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
         sortByTenHang(kho, low, pi - 1);
         sortByTenHang(kho, pi + 1, high);
     }
+    this->sort_Ma = 0;
     this->save_kho = 0;
 }
-void Kho::sortByLoaiHang(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
+void Kho::sortByLoaiHang(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
 {
     if (low < high)
     {
@@ -213,9 +221,10 @@ void Kho::sortByLoaiHang(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
         sortByLoaiHang(kho, low, pi - 1);
         sortByLoaiHang(kho, pi + 1, high);
     }
+    this->sort_Ma = 0;
     this->save_kho = 0;
 }
-void Kho::sortByDonViTinh(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
+void Kho::sortByDonViTinh(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
 {
     if (low < high)
     {
@@ -234,9 +243,10 @@ void Kho::sortByDonViTinh(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
         sortByDonViTinh(kho, low, pi - 1);
         sortByDonViTinh(kho, pi + 1, high);
     }
+    this->sort_Ma = 0;
     this->save_kho = 0;
 }
-void Kho::sortBySoLuong(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
+void Kho::sortBySoLuong(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
 {
     if (low < high)
     {
@@ -255,9 +265,10 @@ void Kho::sortBySoLuong(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
         sortBySoLuong(kho, low, pi - 1);
         sortBySoLuong(kho, pi + 1, high);
     }
+    this->sort_Ma = 0;
     this->save_kho = 0;
 }
-void Kho::sortByDonGia(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
+void Kho::sortByDonGia(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
 {
     if (low < high)
     {
@@ -276,6 +287,7 @@ void Kho::sortByDonGia(vector<unique_ptr<Hanghoa>> &kho, int low, int high)
         sortByDonGia(kho, low, pi - 1);
         sortByDonGia(kho, pi + 1, high);
     }
+    this->sort_Ma = 0;
     this->save_kho = 0;
 }
 // Search
@@ -286,21 +298,45 @@ int Kho::searchByMaHang(const string &ma) const
         cout << "[Lỗi] Kho hàng hóa rỗng." << endl;
         return -1;
     }
-    try
+
+    string target = toUpperString(ma);
+
+    if (this->sort_Ma)
     {
-        for (size_t i = 0; i < kho.size(); ++i)
+        int left = 0;
+        int right = this->kho.Size() - 1;
+
+        while (left <= right)
         {
-            if (kho[i]->getmahang() == toUpperString(ma))
+            int mid = left + (right - left) / 2;
+            string midMa = this->kho[mid]->getmahang();
+
+            if (midMa == target)
             {
-                return static_cast<int>(i);
+                return mid;
+            }
+            else if (midMa < target)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
             }
         }
-        throw runtime_error("[Lỗi] Không tìm thấy hàng hóa với mã: " + ma);
     }
-    catch (const runtime_error &e)
+    else
     {
-        cout << e.what() << endl;
+        for (int i = 0; i < this->kho.Size(); ++i)
+        {
+            if (this->kho[i]->getmahang() == target)
+            {
+                return i;
+            }
+        }
     }
+
+    cout << "[Lỗi] Không tìm thấy hàng hóa với mã: " << ma << endl;
     return -1;
 }
 void Kho::searchByTenHang(const string &ten) const
@@ -402,7 +438,7 @@ void Kho::deleteByMaHang(const string &mahang)
         if (index != -1)
         {
             kho.erase(kho.begin() + index);
-            soluonghang = kho.size();
+            soluonghang = kho.Size();
             cout << "[OK] Đã xóa hàng hóa với mã: " << mahang << endl;
             this->save_kho = 0;
         }
@@ -523,7 +559,7 @@ void Kho::update()
 }
 void Kho::thanhtien()
 {
-    for (size_t i = 0; i < this->kho.size(); i++)
+    for (int i = 0; i < this->kho.Size(); i++)
     {
         cout << left << setw(10) << this->kho[i]->getmahang()
              << setw(22) << this->kho[i]->gettenhang()
@@ -560,7 +596,7 @@ int &Kho::getsoluonghang()
 {
     return this->soluonghang;
 }
-vector<unique_ptr<Hanghoa>> &Kho::getkho()
+MyVector<unique_ptr<Hanghoa>> &Kho::getkho()
 {
     return this->kho;
 }
