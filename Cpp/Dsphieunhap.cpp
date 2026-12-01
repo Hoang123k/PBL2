@@ -10,7 +10,7 @@
 
 using namespace std;
 
-Dsphieunhap::Dsphieunhap() : soluongphieu(0) {}
+Dsphieunhap::Dsphieunhap() : soluongphieu(0), sort_ma(0) {}
 
 Dsphieunhap::~Dsphieunhap() {}
 
@@ -86,7 +86,7 @@ void docfile(Dsphieunhap &ds, const string &filename)
 
     cout << "Doc file danh sach phieu nhap thanh cong! Tong so phieu: " << ds.soluongphieu << endl;
 }
-void luuphieunhap(Dsphieunhap &ds,const string &filename)
+void luuphieunhap(Dsphieunhap &ds, const string &filename)
 {
     ofstream file(filename);
     if (!file.is_open())
@@ -293,7 +293,7 @@ void Dsphieunhap::add(Kho &kho, qlncc &ncc)
     temp.add_nhh(soluong, kho, ncc, this);
     this->dsPN.push_back(temp);
     soluongphieu++;
-    this->sortByMaPhieu(this->dsPN, 0, this->dsPN.Size() -1);
+    this->sortByMaPhieu(this->dsPN, 0, this->dsPN.Size() - 1);
     this->save_dsPN = 0;
     cout << "[OK] Thêm phiếu nhập " << temp.getmaphieu() << " thành công." << endl;
 }
@@ -352,9 +352,9 @@ void Dsphieunhap::sortByMaPhieu(MyVector<Phieunhap> &ds, int low, int high)
         int pi = i + 1;
         sortByMaPhieu(ds, low, pi - 1);
         sortByMaPhieu(ds, pi + 1, high);
-        this->sort_ma = 1;
-        this->save_dsPN = 0;
     }
+    this->sort_ma = 1;
+    this->save_dsPN = 0;
 }
 static string toLowerCase_DS(string str)
 {
@@ -368,7 +368,7 @@ void Dsphieunhap::sortBySoLuong(MyVector<Phieunhap> &ds, int low, int high)
 {
     if (low < high)
     {
-        int pivot = ds[high].getsoluong();
+        long long pivot = ds[high].getsoluong();
         int i = low - 1;
         for (int j = low; j < high; j++)
         {
@@ -382,8 +382,9 @@ void Dsphieunhap::sortBySoLuong(MyVector<Phieunhap> &ds, int low, int high)
         int pi = i + 1;
         sortBySoLuong(ds, low, pi - 1);
         sortBySoLuong(ds, pi + 1, high);
-        this->save_dsPN = 0;
     }
+    this->save_dsPN = 0;
+    this->sort_ma = 0;
 }
 void Dsphieunhap::searchByMaPhieu(const string &ma) const
 {
@@ -461,7 +462,7 @@ long long Dsphieunhap::tong_gtri_ncc(const string &ma)
     {
         for (int j = 0; j < this->dsPN[i].getPN().Size(); j++)
         {
-            if (this->dsPN[i].getPN()[j].getmancc() == ma)
+            if (toUpperString(this->dsPN[i].getPN()[j].getmancc()) == toUpperString(ma))
                 gtri += this->dsPN[i].getPN()[j].thanhtien();
         }
     }
@@ -614,6 +615,7 @@ void Dsphieunhap::canhbao_hsd(Kho &kho)
 // TK_nhaphang
 void Dsphieunhap::tk_ChiPhiNhap()
 {
+    string line;
     int choice = -1;
     while (true)
     {
@@ -625,7 +627,17 @@ void Dsphieunhap::tk_ChiPhiNhap()
         cout << string(60, '=') << "\n";
 
         cout << "Nhập lựa chọn: ";
-        cin >> choice;
+        getline(cin, line);
+        try
+        {
+            choice = stoi(line);
+        }
+        catch (...)
+        {
+            cout << "[Lỗi] Vui lòng nhập số!\n";
+            stop_display();
+            continue;
+        }
 
         if (choice == 0)
             return;
@@ -635,7 +647,15 @@ void Dsphieunhap::tk_ChiPhiNhap()
         {
             int d, m, y;
             cout << "Nhập ngày, tháng, năm (cách nhau bởi khoảng trắng): ";
-            cin >> d >> m >> y;
+            getline(cin, line);
+            stringstream ss(line);
+            if (!(ss >> d >> m >> y))
+            {
+                cout << "[Lỗi] Định dạng ngày tháng năm không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
             for (int i = 0; i < dsPN.Size(); i++)
             {
                 Date date = dsPN[i].getngay();
@@ -653,7 +673,15 @@ void Dsphieunhap::tk_ChiPhiNhap()
         {
             int m, y;
             cout << "Nhập tháng, năm (cách nhau bởi khoảng trắng): ";
-            cin >> m >> y;
+            getline(cin, line);
+            stringstream ss(line);
+            if (!(ss >> m >> y))
+            {
+                cout << "[Lỗi] Định dạng tháng năm không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
             for (int i = 0; i < dsPN.Size(); i++)
             {
                 Date date = dsPN[i].getngay();
@@ -671,9 +699,24 @@ void Dsphieunhap::tk_ChiPhiNhap()
         {
             int d1, m1, y1, d2, m2, y2;
             cout << "Từ ngày, tháng, năm: ";
-            cin >> d1 >> m1 >> y1;
+            getline(cin, line);
+            stringstream ss1(line);
+            if (!(ss1 >> d1 >> m1 >> y1))
+            {
+                cout << "[Lỗi] Định dạng ngày bắt đầu không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
             cout << "Đến ngày, tháng, năm: ";
-            cin >> d2 >> m2 >> y2;
+            getline(cin, line);
+            stringstream ss2(line);
+            if (!(ss2 >> d2 >> m2 >> y2))
+            {
+                cout << "[Lỗi] Định dạng ngày kết thúc không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
 
             int date1 = y1 * 10000 + m1 * 100 + d1;
             int date2 = y2 * 10000 + m2 * 100 + d2;
@@ -693,20 +736,38 @@ void Dsphieunhap::tk_ChiPhiNhap()
             cout << "Tổng chi phí nhập hàng từ " << d1 << "/" << m1 << "/" << y1
                  << " đến " << d2 << "/" << m2 << "/" << y2 << ": " << total << " VND\n";
         }
+        else
+        {
+            cout << "[Lỗi] Lựa chọn không hợp lệ!\n";
+        }
 
-        cout << "Nhấn phím bất kỳ để tiếp tục . . .";
-        cin.ignore();
-        cin.get();
+        cout << "Nhấn Enter để tiếp tục . . .";
+        getline(cin, line);
     }
 }
-
 void Dsphieunhap::tk_PhieuNhapMinMax()
 {
-    int type;
+    string line;
+    int type = -1;
     cout << "Nhập lựa chọn (Cao nhất - 1 / Thấp nhất - 2 / Quay lại - 0): ";
-    cin >> type;
+    getline(cin, line);
+    try
+    {
+        type = stoi(line);
+    }
+    catch (...)
+    {
+        cout << "[Lỗi] Vui lòng nhập số hợp lệ!\n";
+        return;
+    }
+
     if (type == 0)
         return;
+    if (type != 1 && type != 2)
+    {
+        cout << "[Lỗi] Lựa chọn chỉ nhận 0, 1 hoặc 2!\n";
+        return;
+    }
 
     long long targetVal = (type == 1) ? -1 : 999999999999999LL;
     int targetIdx = -1;
@@ -761,7 +822,7 @@ void Dsphieunhap::tk_TanSuatVaGiaTB()
     {
         for (int j = 0; j < dsPN[i].getPN().Size(); j++)
         {
-            string ma = dsPN[i].getPN()[j].getmahang();
+            string ma = toUpperString(dsPN[i].getPN()[j].getmahang());
             long long sl = dsPN[i].getPN()[j].getsoluongnhap();
             long long gia = dsPN[i].getPN()[j].getdongianhap();
 

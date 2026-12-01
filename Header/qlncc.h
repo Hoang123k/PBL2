@@ -37,7 +37,7 @@ public:
     void sortByTenNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
     void sortByLoaiNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
     // search
-    int searchByMaNCC(const std::string &ma) const;
+    void searchByMaNCC(const std::string &ma) const;
     void searchByTenNCC(const std::string &ten) const;
     void searchByLoaiNCC(const std::string &loai) const;
     // delete

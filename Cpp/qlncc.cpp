@@ -11,7 +11,7 @@
 
 using namespace std;
 
-qlncc::qlncc() : soluong_ncc(0) {}
+qlncc::qlncc() : soluong_ncc(0), sort_ma(0) {}
 qlncc::~qlncc() {}
 string toLowerCase(string str)
 {
@@ -184,7 +184,8 @@ void qlncc::sortByTenNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
 {
     if (low < high)
     {
-        string pivot = list_ncc[high]->gettenncc();
+
+        string pivot = toLowerCase(list_ncc[high]->gettenncc());
         int i = low - 1;
         for (int j = low; j < high; j++)
         {
@@ -198,7 +199,7 @@ void qlncc::sortByTenNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
         int pi = i + 1;
         sortByTenNCC(list_ncc, low, pi - 1);
         sortByTenNCC(list_ncc, pi + 1, high);
-        this->sort_ma=1;
+        this->sort_ma=0;
         this->save_Ncc = 0;
     }
 }
@@ -206,7 +207,7 @@ void qlncc::sortByLoaiNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high
 {
     if (low < high)
     {
-        string pivot = list_ncc[high]->getloai();
+        string pivot =  toLowerCase(list_ncc[high]->getloai());
         int i = low - 1;
         for (int j = low; j < high; j++)
         {
@@ -221,11 +222,12 @@ void qlncc::sortByLoaiNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high
         sortByLoaiNCC(list_ncc, low, pi - 1);
         sortByLoaiNCC(list_ncc, pi + 1, high);
         this->save_Ncc = 0;
-        this->sort_ma=1;
+        this->sort_ma=0;
     }
 }
-int qlncc::searchByMaNCC(const string &ma) const
+void qlncc::searchByMaNCC(const string &ma) const
 {
+    bool found = false;
     string searchMa = toLowerCase(ma);
 
     for (int i = 0; i < ql_ncc.Size(); i++)
@@ -233,17 +235,27 @@ int qlncc::searchByMaNCC(const string &ma) const
         string currentMa = toLowerCase(ql_ncc[i]->getmancc());
         if (currentMa.find(searchMa) != string::npos)
         {
-            cout << string(95, '-') << endl;
-            cout << left << setw(8) << "Loai" << setw(12) << "Ma NCC"
-                 << setw(28) << "Ten NCC" << setw(15) << "SDT" << setw(15) << "Dia Chi"
-                 << setw(15) << "Thong tin them" << endl;
-            cout << string(95, '-') << endl;
+            if (!found)
+            {
+                cout << string(95, '-') << endl;
+                cout << left << setw(8) << "Loai" << setw(12) << "Ma NCC"
+                     << setw(28) << "Ten NCC" << setw(15) << "SDT" << setw(15) << "Dia Chi"
+                     << setw(15) << "Thong tin them" << endl;
+                cout << string(95, '-') << endl;
+            }
             ql_ncc[i]->show();
-            return i;
+            found = true;
         }
     }
-    cout << "Khong tim thay nha cung cap co ma chua tu khoa: " << ma << endl;
-    return -1;
+
+    if (!found)
+    {
+        cout << "Khong tim thay nha cung cap co ma chua tu khoa: " << ma << endl;
+    }
+    else
+    {
+        cout << string(95, '=') << endl;
+    }
 }
 
 void qlncc::searchByLoaiNCC(const string &loai) const
@@ -339,7 +351,7 @@ void luufile(qlncc &ql, const string &filename)
         {
             file << "TN|" << tn->getmancc() << "|" << tn->gettenncc() << "|"
                  << tn->getsdtncc() << "|" << tn->getdiachincc() << "|"
-                 << tn->getmasothue() << tn->gettinhthanh() << "\n";
+                 << tn->getmasothue() << "|" << tn->gettinhthanh() << "\n";
         }
         else
         {

@@ -495,7 +495,7 @@ void Phieunhap::update(Kho &kho, qlncc &ql)
         getline(cin, mancc);
         if (mancc.empty())
             break;
-        if (ql.searchByMaNCC(mancc) != -1)
+        if (ql.get_index_mancc(mancc)!= -1)
             break;
         cout << "[Lỗi] Mã nhà cung cấp không tồn tại" << endl;
     }
