@@ -73,7 +73,7 @@ inline void menu_NCC()
     cout << " 4. Sắp xếp" << endl;
     cout << " 5. Tìm kiếm" << endl;
     cout << " 6. Xóa" << endl;
-    cout << " 7. Lưu file(ncc.txt)"<< endl;
+    cout << " 7. Lưu file(ncc.txt)" << endl;
     cout << " 0. Quay về menu chính" << endl;
     cout << "==============================================" << endl;
 }
@@ -85,6 +85,7 @@ inline void menu_NCC_Sort()
     cout << "==============================================" << endl;
     cout << " 1. Sắp xếp theo mã NCC" << endl;
     cout << " 2. Sắp xếp theo tên NCC" << endl;
+    cout << " 3. Sắp xếp theo loại NCC" << endl;
     cout << " 0. Quay về màn hình chính" << endl;
     cout << "==============================================" << endl;
 }
@@ -96,6 +97,7 @@ inline void menu_NCC_Search()
     cout << "==============================================" << endl;
     cout << " 1. Tìm kiếm theo mã NCC" << endl;
     cout << " 2. Tìm kiếm theo tên NCC" << endl;
+    cout << " 3. Tìm kiếm theo loại NCC" << endl;
     cout << " 0. Quay về màn hình chính" << endl;
     cout << "==============================================" << endl;
 }
@@ -181,6 +183,7 @@ inline void menu_TK_NH()
     cout << "==============================================" << endl;
     cout << " 1. Tổng chi phí nhập hàng" << endl;
     cout << " 2. Phiếu nhập có giá trị cao nhất/ thấp nhất" << endl;
+    cout << " 3. Tần suất nhập & giá nhập trung bình" << endl;
     cout << " 0. Quay về màn hình chính" << endl;
     cout << "==============================================" << endl;
 }

@@ -1,0 +1,5438 @@
+﻿===== C:\Users\LEGION\PBL2\Cpp\Chitietphieunhap.cpp =====
+#include "Chitietphieunhap.h"
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+
+Chitietphieunhap::Chitietphieunhap() : soluongnhap(0), dongianhap(0) {}
+
+Chitietphieunhap::~Chitietphieunhap() {}
+
+Chitietphieunhap::Chitietphieunhap(const string& mahang, const string& mancc, long long soluongnhap, long long dongianhap)
+    : mahang(mahang), mancc(mancc), soluongnhap(soluongnhap), dongianhap(dongianhap) {}
+
+long long Chitietphieunhap::thanhtien() const {
+    return this->soluongnhap * this->dongianhap;
+}
+
+// GETTER
+string Chitietphieunhap::getmahang() const {
+    return this->mahang;
+}
+string Chitietphieunhap::getmancc() const {
+    return this->mancc;
+}
+long long Chitietphieunhap::getsoluongnhap() const {
+    return this->soluongnhap;
+}
+long long Chitietphieunhap::getdongianhap() const {
+    return this->dongianhap;
+}
+
+// SETTER
+void Chitietphieunhap::setmahang(const string& mahang) {
+    this->mahang = mahang;
+}
+void Chitietphieunhap::setmancc(const string& mancc) {
+    this->mancc = mancc;
+}
+void Chitietphieunhap::setsoluongnhap(long long soluongnhap) {
+    this->soluongnhap = soluongnhap;
+}
+void Chitietphieunhap::setdongianhap(long long dongianhap) {
+    this->dongianhap = dongianhap;
+}
+
+void Chitietphieunhap::show() const {
+    cout << left
+         << setw(10) << this->mahang
+         << setw(10) << this->mancc
+         << setw(15) << this->soluongnhap
+         << setw(15) << this->dongianhap 
+         << setw(15) << this->thanhtien() << endl;
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\Date.cpp =====
+#include <sstream>
+#include "Date.h"
+#include "../Header/transfer.h"
+using namespace std;
+Date::Date() {}
+Date::Date(int d, int m, int y) : d(d), m(m), y(y) {}
+Date::~Date() {}
+int Date::month(int m)
+{
+    return (m == 4 || m == 6 || m == 9 || m == 11) ? 1 : ((m == 2) ? 0 : -1);
+}
+int Date::year(int y)
+{
+    return (y % 4 == 0) ? 1 : 0;
+}
+Date &Date::operator++()
+{
+    if (!month(this->m))
+    {
+        if (year(this->y))
+        {
+            if (this->d < 29)
+                this->d++;
+            else
+            {
+                this->d = 1;
+                this->m = 3;
+            }
+        }
+        else
+        {
+            if (this->d < 28)
+                this->d++;
+            else
+            {
+                this->d = 1;
+                this->m = 3;
+            }
+        }
+    }
+    else if (month(this->m) == 1)
+    {
+        if (this->d < 30)
+            this->d++;
+        else
+        {
+            this->d = 1;
+            this->m++;
+        }
+    }
+    else if (month(this->m) == -1)
+    {
+        if (this->d < 31)
+            this->d++;
+        else
+        {
+            if (this->m == 12)
+            {
+                this->d = 1;
+                this->m = 1;
+                this->y++;
+            }
+        }
+    }
+    return *(this);
+}
+Date &Date::operator--()
+{
+    if (!month(this->m))
+    {
+        if (this->d > 1)
+            this->d--;
+        else
+        {
+            this->d = 31;
+            this->m = 1;
+        }
+    }
+    else if (month(this->m) == 1)
+    {
+        if (this->d > 1)
+            this->d--;
+        else
+        {
+            this->d = 31;
+            this->m--;
+        }
+    }
+    else if (month(this->m) == -1)
+    {
+        if (this->d > 1)
+            this->d--;
+        else
+        {
+            if (this->m == 3)
+            {
+                if (year(this->y))
+                {
+                    this->d = 29;
+                    this->m = 2;
+                }
+                else
+                {
+                    this->d = 28;
+                    this->m = 2;
+                }
+            }
+            else if (this->m == 1)
+            {
+                this->d = 31;
+                this->m = 12;
+                this->y--;
+            }
+        }
+    }
+    return *this;
+}
+
+int Date::getd() const
+{
+    return this->d;
+}
+
+int Date::getm() const
+{
+    return this->m;
+}
+
+int Date::gety() const
+{
+    return this->y;
+}
+ostream &operator<<(ostream &o, const Date &p)
+{
+    string dd, mm;
+    (p.d > 9) ? dd = to_string(p.d) : dd = "0" + to_string(p.d);
+    (p.m > 9) ? mm = to_string(p.m) : mm = "0" + to_string(p.m);
+    string s = dd + "/" + mm + "/" + to_string(p.y);
+
+    o << s;
+    return o;
+}
+
+void Date::setd(int &x)
+{
+    this->d = x;
+}
+void Date::setm(int &y)
+{
+    this->m = y;
+}
+
+void Date::sety(int &y)
+{
+    this->y = y;
+}
+
+void Date::checkdate(int &d, int &m, int &y)
+{
+    if (y < 1)
+    {
+        throw invalid_argument("[Lỗi] Năm phải lớn hơn hoặc bằng 1.");
+    }
+
+    if (m < 1 || m > 12)
+    {
+        throw invalid_argument("[Lỗi] Thắng phải nằm trong khoảng từ 1 đến 12.");
+    }
+
+    if (d < 1)
+    {
+        throw invalid_argument("[Lỗi] Ngày không thể nhỏ hơn 1.");
+    }
+
+    if (m == 2)
+    {
+        bool isLeap = (year(y) == 1);
+        int maxDay = isLeap ? 29 : 28;
+        if (d > maxDay)
+        {
+            throw invalid_argument("[Lỗi] Tháng 2 năm " + to_string(y) +
+                                   " chỉ có tối đa " + to_string(maxDay) + " ngày.");
+        }
+    }
+
+    else if (month(m) == 1)
+    {
+        if (d > 30)
+        {
+            throw invalid_argument("[Lỗi] Tháng " + to_string(m) + " chỉ có tối đa 30 ngày.");
+        }
+    }
+
+    else if (month(m) == -1)
+    {
+        if (d > 31)
+        {
+            throw invalid_argument("[Lỗi] Tháng " + to_string(m) + " chỉ có tối đa 31 ngày.");
+        }
+    }
+}
+istream &operator>>(istream &i, Date &p)
+{
+    string date;
+    while (true)
+    {
+        try
+        {
+            cout << "Nhập ngày tháng năm (định dạng dd/mm/yyyy): ";
+
+            if (!getline(i, date))
+            {
+                break;
+            }
+            if (date.empty())
+                continue;
+
+            stringstream ss(date);
+            string day, month, year;
+
+            if (!getline(ss, day, '/') || !getline(ss, month, '/') || !getline(ss, year))
+            {
+                throw invalid_argument("[Lỗi] Sai định dạng. Vui lòng nhập theo mẫu dd/mm/yyyy.");
+            }
+
+            long long ll_d = stringToLL(day);
+            long long ll_m = stringToLL(month);
+            long long ll_y = stringToLL(year);
+            int d = static_cast<int>(ll_d);
+            int m = static_cast<int>(ll_m);
+            int y = static_cast<int>(ll_y);
+
+            p.checkdate(d, m, y);
+
+            p.setd(d);
+            p.setm(m);
+            p.sety(y);
+            break;
+        }
+        catch (const exception &e)
+        {
+            cout << e.what() << " Xin vui lòng nhập lại!\n";
+        }
+    }
+    return i;
+}
+const Date &Date::operator+=(const int t)
+{
+    int temp = t;
+    if (!temp)
+        return *this;
+    if (temp > 0)
+    {
+        while (temp)
+        {
+            ++*(this);
+            temp--;
+        }
+    }
+    if (temp < 0)
+    {
+        while (temp)
+        {
+            --*this;
+            temp++;
+        }
+    }
+    return *this;
+}
+
+const Date Date::operator++(int)
+{
+    Date temp = *this;
+    ++*this;
+    return temp;
+}
+
+const Date Date::operator--(int)
+{
+    Date temp = *this;
+    --*this;
+    return temp;
+}
+
+string Date_to_string(Date date)
+{
+    string s = "";
+    if (date.getd() < 10)
+    {
+        s += "0";
+    }
+    s += to_string(date.getd()) + "/";
+    if (date.getm() < 10)
+    {
+        s += "0";
+    }
+    s += to_string(date.getm()) + "/";
+    s += to_string(date.gety());
+
+    return s;
+}
+
+bool Date::operator>(Date &d1)
+{
+    return (this->gety() > d1.gety()) ||
+           (this->gety() == d1.gety() && this->getm() > d1.getm()) ||
+           (this->gety() == d1.gety() && this->getm() == d1.getm() && this->getd() > d1.getd());
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\Dsphieunhap.cpp =====
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <iostream>
+#include "Dsphieunhap.h"
+#include "transfer.h"
+#include "ThucPham.h"
+#include "menu.h"
+#include "MyVector.h"
+
+using namespace std;
+
+Dsphieunhap::Dsphieunhap() : soluongphieu(0), sort_ma(0) {}
+
+Dsphieunhap::~Dsphieunhap() {}
+
+// getter
+int &Dsphieunhap::getsoluongphieu()
+{
+    return this->soluongphieu;
+}
+MyVector<Phieunhap> &Dsphieunhap::getdsPN()
+{
+    return this->dsPN;
+}
+
+// setter
+void Dsphieunhap::setsoluongphieu(const int &sl)
+{
+    this->soluongphieu = sl;
+}
+void Dsphieunhap::setdsPN(const MyVector<Phieunhap> &ds)
+{
+    this->dsPN = ds;
+}
+
+void docfile(Dsphieunhap &ds, const string &filename)
+{
+    ifstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "Khong the mo file danh sach phieu nhap: " << filename << endl;
+        return;
+    }
+
+    ds.dsPN.clear();
+    string line;
+
+    while (getline(file, line))
+    {
+        if (!line.empty() && line.back() == '\r')
+            line.pop_back();
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string maphieu, ngay, soluong;
+
+        getline(ss, maphieu, '|');
+        getline(ss, ngay, '|');
+        getline(ss, soluong, '|');
+
+        if (maphieu.empty())
+            continue;
+        stringstream ss1(ngay);
+        string d, m, y;
+        getline(ss1, d, '/');
+        getline(ss1, m, '/');
+        getline(ss1, y);
+
+        Phieunhap temp;
+        temp.setmaphieu(toUpperString(maphieu));
+        temp.setngay(Date(stoi(d), stoi(m), stoi(y)));
+        temp.setsoluong(soluong.empty() ? 0 : stoll(soluong));
+        docfile(temp, "Data\\phieunhap.txt");
+
+        ds.dsPN.push_back(temp);
+    }
+
+    ds.soluongphieu = ds.dsPN.Size();
+    if (ds.getsoluongphieu() > 0)
+    {
+        ds.sortByMaPhieu(ds.getdsPN(), 0, ds.getsoluongphieu() - 1);
+        ds.save_dsPN = 1;
+    }
+
+    cout << "Doc file danh sach phieu nhap thanh cong! Tong so phieu: " << ds.soluongphieu << endl;
+}
+void luuphieunhap(Dsphieunhap &ds, const string &filename)
+{
+    ofstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "[Lỗi] Không thể mở file chi tiết phiếu nhập để lưu!" << endl;
+        return;
+    }
+    for (int i = 0; i < ds.getsoluongphieu(); i++)
+    {
+        Phieunhap &pn = ds.getdsPN()[i];
+        string maphieu = pn.getmaphieu();
+        MyVector<Chitietphieunhap> &chitietList = pn.getPN();
+        for (int j = 0; j < chitietList.Size(); j++)
+        {
+            file << maphieu << "|"
+                 << chitietList[j].getmahang() << "|"
+                 << chitietList[j].getmancc() << "|"
+                 << chitietList[j].getsoluongnhap() << "|"
+                 << chitietList[j].getdongianhap() << endl;
+        }
+    }
+
+    file.close();
+    ds.save_dsPN = 1;
+    cout << "[OK] Lưu toàn bộ chi tiết phiếu nhập thành công!" << endl;
+}
+
+void luufile(Dsphieunhap &ds, const string &filename)
+{
+    ofstream file(filename);
+    for (int i = 0; i < ds.getsoluongphieu(); i++)
+    {
+        file << toUpperString(ds.getdsPN()[i].getmaphieu()) << "|"
+             << ds.getdsPN()[i].getngay() << "|"
+             << ds.getdsPN()[i].getsoluong() << endl;
+    }
+    ds.save_dsPN = 1;
+    file.close();
+}
+
+// long long TK_1ngay(Dsphieunhap& ds)
+// {
+//     Date date;
+//     cin >> date;
+
+// }
+long long TK_1thang(Dsphieunhap &ds)
+{
+    long long cost = 0;
+    for (int i = 0; i < ds.dsPN.Size(); i++)
+    {
+        cost += cost_PN(ds.getdsPN()[i]);
+    }
+    return cost;
+}
+
+void Dsphieunhap::max_PN()
+{
+    if (this->dsPN.Size() == 0)
+    {
+        cout << "Danh sách phiếu nhập rỗng" << endl;
+        return;
+    }
+    long long max = 0;
+    Phieunhap p;
+    long long temp;
+    MyVector<int> ds_index;
+    for (int i = 0; i < this->dsPN.Size(); i++)
+    {
+        temp = cost_PN(this->getdsPN()[i]);
+        if (max < temp)
+        {
+            max = temp;
+        }
+    }
+    for (int i = 0; i < this->dsPN.Size(); i++)
+    {
+        if (max == cost_PN(this->dsPN[i]))
+            ds_index.push_back(i);
+    }
+    cout << "Phiếu nhập có giá trị cao nhất: " << this->dsPN[ds_index[0]].getmaphieu();
+    if (ds_index.Size() == 1)
+    {
+        cout << endl;
+        return;
+    }
+    else
+    {
+        for (int i = 1; i < ds_index.Size(); i++)
+        {
+            cout << ", " << this->dsPN[ds_index[i]].getmaphieu();
+        }
+    }
+}
+
+void Dsphieunhap::show() const
+{
+    cout << string(50, '=') << endl;
+    cout << "DANH SACH PHIEU NHAP (Tong so phieu: " << dsPN.Size() << ")" << endl;
+    cout << string(50, '-') << endl;
+    cout << left
+         << setw(12) << "Ma phieu"
+         << setw(15) << "Ngay nhap"
+         << setw(12) << "So luong" << endl;
+    cout << string(50, '-') << endl;
+
+    for (int i = 0; i < this->dsPN.Size(); i++)
+    {
+        cout << left
+             << setw(12) << this->dsPN[i].getmaphieu()
+             << setw(15) << this->dsPN[i].getngay()
+             << setw(12) << this->dsPN[i].getsoluong() << endl;
+    }
+    cout << string(50, '=') << endl;
+}
+
+// thêm
+
+bool Dsphieunhap::check_date(const Date &date)
+{
+    return 1;
+}
+int Dsphieunhap::get_index_maphieu(string ma)
+{
+    if (this->dsPN.empty())
+        return -1;
+
+    ma = toUpperString(ma);
+
+    if (this->sort_ma)
+    {
+        int left = 0;
+        int right = static_cast<int>(this->getdsPN().Size()) - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+            string midMa = this->dsPN[mid].getmaphieu();
+
+            if (midMa == ma)
+                return mid;
+            else if (midMa < ma)
+                left = mid + 1;
+            else
+                right = mid - 1;
+        }
+        return -1;
+    }
+
+    for (int i = 0; i < static_cast<int>(this->getdsPN().Size()); i++)
+    {
+        if (this->dsPN[i].getmaphieu() == ma)
+            return i;
+    }
+    return -1;
+}
+void Dsphieunhap::add(Kho &kho, qlncc &ncc)
+{
+    cout << "\n================ THÊM PHIẾU NHẬP MỚI ================" << endl;
+    string maphieu, sl;
+    Date date;
+    long long soluong;
+    string key;
+    cin.clear();
+    while (true)
+    {
+        cout << "Nhập mã phiếu mới: ";
+        getline(cin, maphieu);
+        maphieu = toUpperString(maphieu);
+        if (maphieu.empty())
+        {
+            cout << "[Lỗi] Mã phiếu trống." << endl;
+            continue;
+        }
+        if (get_index_maphieu(maphieu) == -1)
+            break;
+        cout << "[Lỗi] Mã phiếu đã tồn tại." << endl;
+    }
+    cin >> date;
+    while (true)
+    {
+        cout << "Nhập số lượng hàng hóa của phiếu: ";
+        getline(cin, sl);
+        try
+        {
+            if (sl.empty())
+            {
+                throw invalid_argument("[Lỗi] Vui lòng chỉ nhập số nguyên hợp lệ.");
+            }
+            soluong = stringToLL(sl);
+            if (soluong <= 0)
+            {
+                cout << "[Lỗi] Số lượng phải lớn hơn 0. Xin hãy nhập lại.\n";
+                continue;
+            }
+            break;
+        }
+        catch (const exception &e)
+        {
+            cout << "[Lỗi] Vui lòng chỉ nhập số nguyên hợp lệ.\n";
+        }
+    }
+    Phieunhap temp(maphieu, date, soluong);
+    temp.add_nhh(soluong, kho, ncc, this);
+    this->dsPN.push_back(temp);
+    soluongphieu++;
+    this->sortByMaPhieu(this->dsPN, 0, this->dsPN.Size() - 1);
+    this->save_dsPN = 0;
+    cout << "[OK] Thêm phiếu nhập " << temp.getmaphieu() << " thành công." << endl;
+}
+// update
+void Dsphieunhap::update()
+{
+    string ma;
+    while (true)
+    {
+        cout << "Nhap ma phieu can cap nhat: ";
+        getline(cin, ma);
+        if (ma.empty())
+        {
+            cout << "[Lỗi] Mã phiếu rỗng" << endl;
+            continue;
+        }
+        ma = toUpperString(ma);
+        if (this->get_index_maphieu(ma) == -1)
+        {
+            cout << "[Lỗi] Mã phiếu không tồn tại" << endl;
+            stop_display();
+            return;
+        }
+        break;
+    }
+    int index = get_index_maphieu(ma);
+    if (index >= 0)
+    {
+        Date date;
+        cin >> date;
+        this->dsPN[index].setngay(date);
+        this->save_dsPN = 0;
+        cout << "[OK] Cap nhat thong tin phieu nhap thanh cong!\n";
+    }
+    else
+    {
+        cout << "[Lỗi] Khong tim thay phieu nhap ma '" << ma << "'!\n";
+    }
+}
+// sort
+void Dsphieunhap::sortByMaPhieu(MyVector<Phieunhap> &ds, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = ds[high].getmaphieu();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (ds[j].getmaphieu() < pivot)
+            {
+                i++;
+                swap(ds[i], ds[j]);
+            }
+        }
+        swap(ds[i + 1], ds[high]);
+        int pi = i + 1;
+        sortByMaPhieu(ds, low, pi - 1);
+        sortByMaPhieu(ds, pi + 1, high);
+    }
+    this->sort_ma = 1;
+    this->save_dsPN = 0;
+}
+static string toLowerCase_DS(string str)
+{
+    for (char &c : str)
+    {
+        c = tolower(c);
+    }
+    return str;
+}
+void Dsphieunhap::sortBySoLuong(MyVector<Phieunhap> &ds, int low, int high)
+{
+    if (low < high)
+    {
+        long long pivot = ds[high].getsoluong();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (ds[j].getsoluong() < pivot)
+            {
+                i++;
+                swap(ds[i], ds[j]);
+            }
+        }
+        swap(ds[i + 1], ds[high]);
+        int pi = i + 1;
+        sortBySoLuong(ds, low, pi - 1);
+        sortBySoLuong(ds, pi + 1, high);
+    }
+    this->save_dsPN = 0;
+    this->sort_ma = 0;
+}
+void Dsphieunhap::searchByMaPhieu(const string &ma) const
+{
+    bool found = false;
+    string searchMa = toLowerCase_DS(ma);
+    for (int i = 0; i < this->dsPN.Size(); i++)
+    {
+        string currentMa = toLowerCase_DS(this->dsPN[i].getmaphieu());
+        if (currentMa.find(searchMa) != string::npos)
+        {
+            if (!found)
+            {
+                cout << left << setw(15) << "Ma Phieu" << setw(15) << "Ngay Nhap" << setw(15) << "So Luong" << endl;
+                cout << string(45, '-') << endl;
+            }
+            this->dsPN[i].show();
+            found = true;
+        }
+    }
+    if (!found)
+        cout << "[Lỗi] Không tìm thấy phiếu nhập chứa mã: " << ma << endl;
+}
+
+void Dsphieunhap::searchByNgayNhap(Date &ngay) const
+{
+    bool found = false;
+    string searchNgay = Date_to_string(ngay);
+    for (int i = 0; i < this->dsPN.Size(); i++)
+    {
+        string currentNgay = Date_to_string(this->dsPN[i].getngay());
+        if (currentNgay.find(searchNgay) != string::npos)
+        {
+            if (!found)
+            {
+                cout << left << setw(15) << "Ma Phieu" << setw(15) << "Ngay Nhap" << setw(15) << "So Luong" << endl;
+                cout << string(45, '-') << endl;
+            }
+            this->dsPN[i].show();
+            found = true;
+        }
+    }
+    if (!found)
+        cout << "[Lỗi] Không tìm thấy phiếu nhập chứa ngày: " << ngay << endl;
+}
+
+void Dsphieunhap::deleteByMaPhieu(const string &ma)
+{
+    bool found = false;
+    string ma_upper = toUpperString(ma);
+    for (auto it = this->dsPN.begin(); it != this->dsPN.end();)
+    {
+        if (it->getmaphieu() == ma_upper)
+        {
+            it = this->dsPN.erase(it);
+            this->soluongphieu = static_cast<int>(this->dsPN.Size());
+            found = true;
+            this->save_dsPN = 0;
+            cout << "[OK] Đã xóa phiếu nhập mã '" << ma_upper << "' thành công!\n";
+            break;
+        }
+        else
+        {
+            ++it;
+        }
+    }
+    if (!found)
+        cout << "[Lỗi] Không tìm thấy phiếu nhập mã '" << ma_upper << "'!\n";
+}
+
+// TK_Ncc
+long long Dsphieunhap::tong_gtri_ncc(const string &ma)
+{
+    long long gtri = 0;
+    for (int i = 0; i < this->dsPN.Size(); i++)
+    {
+        for (int j = 0; j < this->dsPN[i].getPN().Size(); j++)
+        {
+            if (toUpperString(this->dsPN[i].getPN()[j].getmancc()) == toUpperString(ma))
+                gtri += this->dsPN[i].getPN()[j].thanhtien();
+        }
+    }
+    return gtri;
+}
+
+void Dsphieunhap::ncc_biggest(qlncc &n)
+{
+
+    if (this->dsPN.Size() == 0)
+    {
+        cout << "Danh sách phiếu nhập rỗng" << endl;
+        return;
+    }
+    MyVector<int> ds_index;
+    long long max = 0;
+    int index = -1;
+    for (int i = 0; i < n.getsoluongncc(); i++)
+    {
+        if (this->tong_gtri_ncc(n.getql_ncc()[i]->getmancc()) > max)
+        {
+            max = this->tong_gtri_ncc(n.getql_ncc()[i]->getmancc());
+            index = i;
+        }
+    }
+    if (index == -1)
+    {
+        cout << "Không có dữ liệu giao dịch.\n";
+        return;
+    }
+    ds_index.push_back(index);
+    for (int i = 0; i < n.getsoluongncc(); i++)
+    {
+        if (max == this->tong_gtri_ncc(n.getql_ncc()[i]->getmancc()) && i != index)
+            ds_index.push_back(i);
+    }
+    if (ds_index.Size() == 1)
+    {
+        cout << "Nhà cung cấp lớn nhất: " << endl;
+        cout << left << setw(10) << "Mã NCC: "
+             << setw(32) << "Tên NCC: "
+             << setw(15) << "Mã số thuế: " << endl;
+
+        cout << left << setw(10) << n.getql_ncc()[ds_index[0]]->getmancc()
+             << setw(32) << n.getql_ncc()[ds_index[0]]->gettenncc()
+             << setw(15) << n.getql_ncc()[ds_index[0]]->getmasothue() << endl;
+        cout << "Giá trị đã giao dịch: " << this->tong_gtri_ncc(n.getql_ncc()[ds_index[0]]->getmancc()) << "VND" << endl;
+        return;
+    }
+    cout << "Danh sách các nhà cung cấp lớn nhất: " << endl;
+    cout << left << setw(10) << "Mã NCC: "
+         << setw(32) << "Tên NCC: "
+         << setw(15) << "Mã số thuế: " << endl;
+    for (int i = 0; i < ds_index.Size(); i++)
+    {
+        cout << left << setw(10) << n.getql_ncc()[ds_index[i]]->getmancc()
+             << setw(32) << n.getql_ncc()[ds_index[i]]->gettenncc()
+             << setw(15) << n.getql_ncc()[ds_index[i]]->getmasothue() << endl;
+    }
+    cout << endl;
+    cout << "Giá trị đã giao dịch: " << this->tong_gtri_ncc(n.getql_ncc()[ds_index[0]]->getmancc()) << "VND" << endl;
+}
+
+void Dsphieunhap::Tyle_Ncc(qlncc &n)
+{
+    if (!n.getsoluongncc())
+    {
+        cout << "Không có NCC nào" << endl;
+        return;
+    }
+    int TN = 0, QT = 0;
+    long long gtri_TN = 0, gtri_QT = 0;
+    for (int i = 0; i < n.getql_ncc().Size(); i++)
+    {
+        if (n.getql_ncc()[i]->getloai() == "TN")
+        {
+            TN++;
+            gtri_TN += this->tong_gtri_ncc(n.getql_ncc()[i]->getmancc());
+        }
+        else
+        {
+            QT++;
+            gtri_QT += this->tong_gtri_ncc(n.getql_ncc()[i]->getmancc());
+        }
+    }
+
+    cout << "Số lượng NCC trong nước: " << TN << " - Tổng giá trị : " << gtri_TN << "VND" << endl
+         << "Số lượng NCC quốc tế: " << QT << " - Tổng giá trị: " << gtri_QT << "VND" << endl;
+}
+
+void Dsphieunhap::canhbao_hsd(Kho &kho)
+{
+    if (kho.getkho().empty())
+    {
+        cout << "[Lỗi] Kho hàng hóa rỗng.\n";
+        return;
+    }
+
+    Date date;
+    cin >> date;
+
+    bool co_canh_bao = false;
+    for (int i = 0; i < kho.getkho().Size(); i++)
+    {
+        ThucPham *temp = dynamic_cast<ThucPham *>(kho.getkho()[i].get());
+        if (temp == nullptr)
+            continue;
+
+        string hsd_str = temp->getthuoctinh();
+        stringstream ss(hsd_str);
+        string d_str, m_str, y_str;
+
+        if (!getline(ss, d_str, '/') || !getline(ss, m_str, '/') || !getline(ss, y_str))
+        {
+            cout << "[Cảnh báo] Mặt hàng " << temp->getmahang()
+                 << " sai định dạng HSD (" << hsd_str << ").\n";
+            continue;
+        }
+
+        try
+        {
+            int d = static_cast<int>(stringToLL(d_str));
+            int m = static_cast<int>(stringToLL(m_str));
+            int y = static_cast<int>(stringToLL(y_str));
+
+            Date hsd;
+            hsd.checkdate(d, m, y);
+            hsd = Date(d, m, y);
+
+            if (date > hsd)
+            {
+                cout << "[Hết hạn] " << temp->getmahang() << " - " << temp->gettenhang()
+                     << " | HSD: " << hsd << " | Tồn kho: " << temp->getsoluong() << endl;
+                co_canh_bao = true;
+            }
+        }
+        catch (const exception &)
+        {
+            cout << "[Cảnh báo] Mặt hàng " << temp->getmahang()
+                 << " có ngày HSD không hợp lệ (" << hsd_str << ").\n";
+        }
+    }
+
+    if (!co_canh_bao)
+    {
+        cout << "Không có thực phẩm nào hết hạn.\n";
+    }
+}
+
+// TK_nhaphang
+void Dsphieunhap::tk_ChiPhiNhap()
+{
+    string line;
+    int choice = -1;
+    while (true)
+    {
+        clear_display();
+        cout << string(60, '=') << "\n";
+        cout << setw(38) << right << "CHI PHÍ NHẬP HÀNG\n";
+        cout << string(60, '=') << "\n";
+        cout << "1. Theo ngày\n2. Trong tháng\n3. Khoảng thời gian\n0. Quay về màn hình chính\n";
+        cout << string(60, '=') << "\n";
+
+        cout << "Nhập lựa chọn: ";
+        getline(cin, line);
+        try
+        {
+            choice = stoi(line);
+        }
+        catch (...)
+        {
+            cout << "[Lỗi] Vui lòng nhập số!\n";
+            stop_display();
+            continue;
+        }
+
+        if (choice == 0)
+            return;
+
+        long long total = 0;
+        if (choice == 1)
+        {
+            int d, m, y;
+            cout << "Nhập ngày, tháng, năm (cách nhau bởi khoảng trắng): ";
+            getline(cin, line);
+            stringstream ss(line);
+            if (!(ss >> d >> m >> y))
+            {
+                cout << "[Lỗi] Định dạng ngày tháng năm không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
+            for (int i = 0; i < dsPN.Size(); i++)
+            {
+                Date date = dsPN[i].getngay();
+                if (date.getd() == d && date.getm() == m && date.gety() == y)
+                {
+                    for (int j = 0; j < dsPN[i].getPN().Size(); j++)
+                    {
+                        total += dsPN[i].getPN()[j].getsoluongnhap() * dsPN[i].getPN()[j].getdongianhap();
+                    }
+                }
+            }
+            cout << "Tổng chi phí nhập hàng trong ngày " << d << "/" << m << "/" << y << ": " << total << " VND\n";
+        }
+        else if (choice == 2)
+        {
+            int m, y;
+            cout << "Nhập tháng, năm (cách nhau bởi khoảng trắng): ";
+            getline(cin, line);
+            stringstream ss(line);
+            if (!(ss >> m >> y))
+            {
+                cout << "[Lỗi] Định dạng tháng năm không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
+            for (int i = 0; i < dsPN.Size(); i++)
+            {
+                Date date = dsPN[i].getngay();
+                if (date.getm() == m && date.gety() == y)
+                {
+                    for (int j = 0; j < dsPN[i].getPN().Size(); j++)
+                    {
+                        total += dsPN[i].getPN()[j].getsoluongnhap() * dsPN[i].getPN()[j].getdongianhap();
+                    }
+                }
+            }
+            cout << "Tổng chi phí nhập hàng trong tháng " << m << "/" << y << ": " << total << " VND\n";
+        }
+        else if (choice == 3)
+        {
+            int d1, m1, y1, d2, m2, y2;
+            cout << "Từ ngày, tháng, năm: ";
+            getline(cin, line);
+            stringstream ss1(line);
+            if (!(ss1 >> d1 >> m1 >> y1))
+            {
+                cout << "[Lỗi] Định dạng ngày bắt đầu không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
+            cout << "Đến ngày, tháng, năm: ";
+            getline(cin, line);
+            stringstream ss2(line);
+            if (!(ss2 >> d2 >> m2 >> y2))
+            {
+                cout << "[Lỗi] Định dạng ngày kết thúc không hợp lệ!\n";
+                stop_display();
+                continue;
+            }
+
+            int date1 = y1 * 10000 + m1 * 100 + d1;
+            int date2 = y2 * 10000 + m2 * 100 + d2;
+
+            for (int i = 0; i < dsPN.Size(); i++)
+            {
+                Date date = dsPN[i].getngay();
+                int curDate = date.gety() * 10000 + date.getm() * 100 + date.getd();
+                if (curDate >= date1 && curDate <= date2)
+                {
+                    for (int j = 0; j < dsPN[i].getPN().Size(); j++)
+                    {
+                        total += dsPN[i].getPN()[j].getsoluongnhap() * dsPN[i].getPN()[j].getdongianhap();
+                    }
+                }
+            }
+            cout << "Tổng chi phí nhập hàng từ " << d1 << "/" << m1 << "/" << y1
+                 << " đến " << d2 << "/" << m2 << "/" << y2 << ": " << total << " VND\n";
+        }
+        else
+        {
+            cout << "[Lỗi] Lựa chọn không hợp lệ!\n";
+        }
+
+        cout << "Nhấn Enter để tiếp tục . . .";
+        getline(cin, line);
+    }
+}
+void Dsphieunhap::tk_PhieuNhapMinMax()
+{
+    string line;
+    int type = -1;
+    cout << "Nhập lựa chọn (Cao nhất - 1 / Thấp nhất - 2 / Quay lại - 0): ";
+    getline(cin, line);
+    try
+    {
+        type = stoi(line);
+    }
+    catch (...)
+    {
+        cout << "[Lỗi] Vui lòng nhập số hợp lệ!\n";
+        return;
+    }
+
+    if (type == 0)
+        return;
+    if (type != 1 && type != 2)
+    {
+        cout << "[Lỗi] Lựa chọn chỉ nhận 0, 1 hoặc 2!\n";
+        return;
+    }
+
+    long long targetVal = (type == 1) ? -1 : 999999999999999LL;
+    int targetIdx = -1;
+
+    for (int i = 0; i < dsPN.Size(); i++)
+    {
+        long long sum = 0;
+        for (int j = 0; j < dsPN[i].getPN().Size(); j++)
+        {
+            sum += dsPN[i].getPN()[j].getsoluongnhap() * dsPN[i].getPN()[j].getdongianhap();
+        }
+
+        if (type == 1 && sum > targetVal)
+        {
+            targetVal = sum;
+            targetIdx = i;
+        }
+        if (type == 2 && sum > 0 && sum < targetVal)
+        {
+            targetVal = sum;
+            targetIdx = i;
+        }
+    }
+
+    if (targetIdx != -1)
+    {
+        cout << "\n=> Phiếu nhập có giá trị " << (type == 1 ? "CAO NHẤT" : "THẤP NHẤT")
+             << " là Phiếu: " << dsPN[targetIdx].getmaphieu()
+             << " (Tổng tiền: " << targetVal << " VND)\n";
+
+        dsPN[targetIdx].show();
+    }
+    else
+    {
+        cout << "\n[!] Không có dữ liệu phiếu nhập phù hợp!\n";
+    }
+}
+
+struct ThongKeMH
+{
+    string mahang;
+    int soLanNhap;
+    long long tongSoLuong;
+    long long tongTien;
+};
+
+void Dsphieunhap::tk_TanSuatVaGiaTB()
+{
+    MyVector<ThongKeMH> listTK;
+
+    for (int i = 0; i < dsPN.Size(); i++)
+    {
+        for (int j = 0; j < dsPN[i].getPN().Size(); j++)
+        {
+            string ma = toUpperString(dsPN[i].getPN()[j].getmahang());
+            long long sl = dsPN[i].getPN()[j].getsoluongnhap();
+            long long gia = dsPN[i].getPN()[j].getdongianhap();
+
+            bool found = false;
+            for (int k = 0; k < listTK.Size(); k++)
+            {
+                if (listTK[k].mahang == ma)
+                {
+                    listTK[k].soLanNhap++;
+                    listTK[k].tongSoLuong += sl;
+                    listTK[k].tongTien += (sl * gia);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                listTK.push_back({ma, 1, sl, sl * gia});
+            }
+        }
+    }
+
+    clear_display();
+    cout << string(75, '=') << "\n";
+    cout << left << setw(15) << "Mã Hàng"
+         << setw(20) << "Tần suất nhập"
+         << setw(20) << "Tổng SL nhập"
+         << setw(20) << "Giá nhập TB" << "\n";
+    cout << string(75, '-') << "\n";
+
+    for (int k = 0; k < listTK.Size(); k++)
+    {
+        long long giaTB = 0;
+        if (listTK[k].tongSoLuong > 0)
+        {
+            giaTB = listTK[k].tongTien / listTK[k].tongSoLuong;
+        }
+        cout << left << setw(15) << listTK[k].mahang
+             << setw(20) << listTK[k].soLanNhap
+             << setw(20) << listTK[k].tongSoLuong
+             << setw(20) << giaTB << "\n";
+    }
+    cout << string(75, '=') << "\n";
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\Hanghoa.cpp =====
+#include "Hanghoa.h"
+#include <iomanip>
+#include <string>
+#include "../Header/transfer.h"
+using namespace std;
+
+Hanghoa::Hanghoa() : soluong(0), dongia(0) {}
+
+Hanghoa::~Hanghoa() {}
+
+Hanghoa::Hanghoa(const string &mahang, const string &tenhang,
+                 const string &loaihang, const string &donvitinh,
+                 long long soluong, long long dongia)
+    : mahang(mahang), tenhang(tenhang), loaihang(loaihang),
+      donvitinh(donvitinh), soluong(soluong), dongia(dongia) {}
+
+// GETTER
+string Hanghoa::getmahang() const
+{
+    return this->mahang;
+}
+string Hanghoa::gettenhang() const
+{
+    return this->tenhang;
+}
+string Hanghoa::getloaihang() const
+{
+    return this->loaihang;
+}
+string Hanghoa::getdonvitinh() const
+{
+    return this->donvitinh;
+}
+long long Hanghoa::getsoluong() const
+{
+    return this->soluong;
+}
+long long Hanghoa::getdongia() const
+{
+    return this->dongia;
+}
+
+// SETTER
+void Hanghoa::setmahang(const string &mahang)
+{
+    this->mahang = mahang;
+}
+void Hanghoa::settenhang(const string &tenhang)
+{
+    this->tenhang = tenhang;
+}
+void Hanghoa::setloaihang(const string &loaihang)
+{
+    this->loaihang = loaihang;
+}
+void Hanghoa::setdonvitinh(const string &donvitinh)
+{
+    this->donvitinh = donvitinh;
+}
+void Hanghoa::setsoluong(long long soluong)
+{
+    this->soluong = soluong;
+}
+void Hanghoa::setdongia(long long dongia)
+{
+    this->dongia = dongia;
+}
+
+void Hanghoa::nhap_thong_tin()
+{
+    while (true)
+    {
+        cout << "Nhập tên hàng: ";
+        getline(cin, this->tenhang);
+        if (!this->tenhang.empty())
+            break;
+        cout << "[Lỗi] Tên hàng rỗng" << endl;
+    }
+
+    while (true)
+    {
+
+        cout << "Nhập đơn vị tính: ";
+        getline(cin, this->donvitinh);
+        if (!this->donvitinh.empty())
+            break;
+        cout << "[Lỗi] Đơn vị tính rỗng" << endl;
+    }
+    string gia_str;
+    while (true)
+    {
+        cout << "Nhập đơn giá bán: ";
+        getline(cin, gia_str);
+        try
+        {
+            long long gia = stringToLL(gia_str);
+            if (gia <= 0)
+            {
+                cout << "[Lỗi] Đơn giá phải lớn hơn 0.\n";
+                continue;
+            }
+            this->dongia = gia;
+            break;
+        }
+        catch (const exception &)
+        {
+            cout << "[Lỗi] Vui lòng nhập số nguyên hợp lệ.\n";
+        }
+    }
+}
+
+void Hanghoa::nhap()
+{
+    while(true){
+        
+    cout << "Nhập mã hàng: ";
+    getline(cin, this->mahang);
+    if(!this->mahang.empty()) break;
+    cout << "[Lỗi] Mã hàng rỗng" << endl;
+    }
+    this->mahang = toUpperString(this->mahang);
+    this->nhap_thong_tin();
+
+    string sl_str;
+    while (true)
+    {
+        cout << "Nhập số lượng tồn: ";
+        getline(cin, sl_str);
+        try
+        {
+            long long sl = stringToLL(sl_str);
+            if (sl < 0)
+            {
+                cout << "[Lỗi] Số lượng không được âm.\n";
+                continue;
+            }
+            this->soluong = sl;
+            break;
+        }
+        catch (const exception &)
+        {
+            cout << "[Lỗi] Vui lòng nhập số nguyên hợp lệ.\n";
+        }
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\Kho.cpp =====
+#include "Kho.h"
+#include "ThucPham.h"
+#include "VatTu.h"
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include "../Header/menu.h"
+#include "../Header/transfer.h"
+
+using namespace std;
+Kho::Kho() : soluonghang(0) {}
+Kho::~Kho() {}
+
+void Kho::show() const
+{
+    cout << "Số lượng hàng hóa hiện tại trong kho: " << this->soluonghang << endl;
+    cout << left
+         << setw(10) << "Mã hàng"
+         << setw(22) << "Tên hàng"
+         << setw(20) << "Loại hàng"
+         << setw(15) << "Đơn vị tính"
+         << setw(12) << "Số lượng"
+         << setw(10) << "Đơn giá"
+         << setw(15) << "Thuộc tính" << endl;
+    cout << string(99, '-') << endl;
+    for (int i = 0; i < this->kho.Size(); i++)
+    {
+        this->kho[i]->show();
+    }
+}
+
+void docfile(Kho &k, const string &filename)
+{
+    ifstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "[Lỗi] Không thể mở file: " << filename << endl;
+        return;
+    }
+
+    k.kho.clear();
+    string line;
+    while (getline(file, line))
+    {
+        if (!line.empty() && line.back() == '\r')
+            line.pop_back();
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string mahang, tenhang, loaihang, donvitinh, sl_str, gia_str, thuoctinh;
+
+        getline(ss, mahang, '|');
+        getline(ss, tenhang, '|');
+        getline(ss, loaihang, '|');
+        getline(ss, donvitinh, '|');
+        getline(ss, sl_str, '|');
+        getline(ss, gia_str, '|');
+        getline(ss, thuoctinh, '|');
+
+        int soluong = sl_str.empty() ? 0 : stoll(sl_str);
+        int dongia = gia_str.empty() ? 0 : stoll(gia_str);
+
+        if (loaihang == "TP" || loaihang == "tp")
+        {
+            k.kho.push_back(make_unique<ThucPham>(toUpperString(mahang), tenhang, loaihang, donvitinh, soluong, dongia, thuoctinh));
+        }
+        else if (loaihang == "VT" || loaihang == "vt")
+        {
+            k.kho.push_back(make_unique<VatTu>(toUpperString(mahang), tenhang, loaihang, donvitinh, soluong, dongia, thuoctinh));
+        }
+    }
+    k.soluonghang = k.kho.Size();
+    if (k.soluonghang > 0)
+    {
+        k.sortByMaHang(k.kho, 0, k.soluonghang - 1);
+        k.save_kho = 1;
+    }
+    cout << "Đọc file hàng hóa thành công!" << endl;
+}
+void luufile(Kho &k, const string &filename)
+{
+    ofstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "[Lỗi]Không thể mở file: " << filename << endl;
+        return;
+    }
+    for (int i = 0; i < k.kho.Size(); i++)
+    {
+        file << toUpperString(k.kho[i]->getmahang()) << "|"
+             << k.kho[i]->gettenhang() << "|"
+             << k.kho[i]->getloaihang() << "|"
+             << k.kho[i]->getdonvitinh() << "|"
+             << k.kho[i]->getsoluong() << "|"
+             << k.kho[i]->getdongia() << "|"
+             << k.kho[i]->getthuoctinh() << endl;
+    }
+    k.save_kho = 1;
+    file.close();
+    cout << "[OK] Lưu file thành công!" << endl;
+}
+
+bool Kho::check_ma(const string ma)
+{
+    for (int i = 0; i < this->kho.Size(); i++)
+    {
+        if (toUpperString(ma) == this->kho[i]->getmahang())
+        {
+            return false;
+        }
+    }
+    return true;
+}
+bool Kho::check_ten(const string ten)
+{
+    for (int i = 0; i < kho.Size(); i++)
+    {
+        if (ten == kho[i]->gettenhang())
+        {
+            return false;
+        }
+    }
+    return true;
+}
+void Kho::add(const string &mahang)
+{
+    int loai = 0;
+    while (true)
+    {
+        if (readInt("Chọn loại hàng hóa mới (1. Thực phẩm / 2. Vật tư): ", loai) && (loai == 1 || loai == 2))
+        {
+            break;
+        }
+        cout << "[Lỗi] Vui lòng chỉ chọn 1 hoặc 2.\n";
+    }
+
+    unique_ptr<Hanghoa> hh;
+    if (loai == 1)
+    {
+        hh = make_unique<ThucPham>();
+    }
+    else
+    {
+        hh = make_unique<VatTu>();
+    }
+
+    hh->setmahang(mahang);
+    hh->nhap_thong_tin();
+    hh->setsoluong(0);
+    hh->setloaihang(loai == 1 ? "TP" : "VT");
+    this->kho.push_back(move(hh));
+    this->soluonghang = static_cast<int>(this->kho.Size());
+    this->sortByMaHang(this->kho, 0, this->soluonghang - 1);
+    this->save_kho = 0;
+    cout << "[OK] Đã tạo mặt hàng \"" << mahang << "\" trong kho.\n";
+}
+// sort
+
+void Kho::sortByMaHang(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = kho[high]->getmahang();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (kho[j]->getmahang() < pivot)
+            {
+                i++;
+                swap(kho[i], kho[j]);
+            }
+        }
+        swap(kho[i + 1], kho[high]);
+        int pi = i + 1;
+        sortByMaHang(kho, low, pi - 1);
+        sortByMaHang(kho, pi + 1, high);
+    }
+    this->sort_Ma = 1;
+    this->save_kho = 0;
+}
+void Kho::sortByTenHang(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = kho[high]->gettenhang();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (kho[j]->gettenhang() < pivot)
+            {
+                i++;
+                swap(kho[i], kho[j]);
+            }
+        }
+        swap(kho[i + 1], kho[high]);
+        int pi = i + 1;
+        sortByTenHang(kho, low, pi - 1);
+        sortByTenHang(kho, pi + 1, high);
+    }
+    this->sort_Ma = 0;
+    this->save_kho = 0;
+}
+void Kho::sortByLoaiHang(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = kho[high]->getloaihang();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (kho[j]->getloaihang() < pivot)
+            {
+                i++;
+                swap(kho[i], kho[j]);
+            }
+        }
+        swap(kho[i + 1], kho[high]);
+        int pi = i + 1;
+        sortByLoaiHang(kho, low, pi - 1);
+        sortByLoaiHang(kho, pi + 1, high);
+    }
+    this->sort_Ma = 0;
+    this->save_kho = 0;
+}
+void Kho::sortByDonViTinh(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = kho[high]->getdonvitinh();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (kho[j]->getdonvitinh() < pivot)
+            {
+                i++;
+                swap(kho[i], kho[j]);
+            }
+        }
+        swap(kho[i + 1], kho[high]);
+        int pi = i + 1;
+        sortByDonViTinh(kho, low, pi - 1);
+        sortByDonViTinh(kho, pi + 1, high);
+    }
+    this->sort_Ma = 0;
+    this->save_kho = 0;
+}
+void Kho::sortBySoLuong(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
+{
+    if (low < high)
+    {
+        long long pivot = kho[high]->getsoluong();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (kho[j]->getsoluong() < pivot)
+            {
+                i++;
+                swap(kho[i], kho[j]);
+            }
+        }
+        swap(kho[i + 1], kho[high]);
+        int pi = i + 1;
+        sortBySoLuong(kho, low, pi - 1);
+        sortBySoLuong(kho, pi + 1, high);
+    }
+    this->sort_Ma = 0;
+    this->save_kho = 0;
+}
+void Kho::sortByDonGia(MyVector<unique_ptr<Hanghoa>> &kho, int low, int high)
+{
+    if (low < high)
+    {
+        long long pivot = kho[high]->getdongia();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (kho[j]->getdongia() < pivot)
+            {
+                i++;
+                swap(kho[i], kho[j]);
+            }
+        }
+        swap(kho[i + 1], kho[high]);
+        int pi = i + 1;
+        sortByDonGia(kho, low, pi - 1);
+        sortByDonGia(kho, pi + 1, high);
+    }
+    this->sort_Ma = 0;
+    this->save_kho = 0;
+}
+// Search
+int Kho::searchByMaHang(const string &ma) const
+{
+    if (kho.empty())
+    {
+        cout << "[Lỗi] Kho hàng hóa rỗng." << endl;
+        return -1;
+    }
+
+    string target = toUpperString(ma);
+
+    if (this->sort_Ma)
+    {
+        int left = 0;
+        int right = this->kho.Size() - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+            string midMa = this->kho[mid]->getmahang();
+
+            if (midMa == target)
+            {
+                return mid;
+            }
+            else if (midMa < target)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
+            }
+        }
+    }
+    else
+    {
+        for (int i = 0; i < this->kho.Size(); ++i)
+        {
+            if (this->kho[i]->getmahang() == target)
+            {
+                return i;
+            }
+        }
+    }
+
+    cout << "[Lỗi] Không tìm thấy hàng hóa với mã: " << ma << endl;
+    return -1;
+}
+void Kho::searchByTenHang(const string &ten) const
+{
+    if (kho.empty())
+    {
+        cout << "[Lỗi] Kho hàng hóa rỗng." << endl;
+        return;
+    }
+    bool found = false;
+    try
+    {
+        for (int i = 0; i < this->soluonghang; i++)
+        {
+            if (this->kho[i]->gettenhang().find(ten) != string::npos)
+            {
+                this->kho[i]->show();
+                found = true;
+            }
+        }
+        if (!found)
+        {
+            throw runtime_error("[Lỗi] Không tìm thấy hàng hóa với tên: " + ten);
+        }
+    }
+    catch (const runtime_error &e)
+    {
+        cout << e.what() << endl;
+    }
+}
+
+void Kho::searchByLoaiHang(const string &loai) const
+{
+    if (kho.empty())
+    {
+        cout << "[Lỗi] Kho hàng hóa rỗng." << endl;
+        return;
+    }
+    bool found = false;
+    try
+    {
+        for (int i = 0; i < this->soluonghang; i++)
+        {
+            if (this->kho[i]->getloaihang().find(loai) != string::npos)
+            {
+                this->kho[i]->show();
+                found = true;
+            }
+        }
+        if (!found)
+        {
+            throw runtime_error("[Lỗi] Không tìm thấy hàng hóa với loại: " + loai);
+        }
+    }
+    catch (const runtime_error &e)
+    {
+        cout << e.what() << endl;
+    }
+}
+
+void Kho::searchByDonViTinh(const string &donvitinh) const
+{
+    if (kho.empty())
+    {
+        cout << "[Lỗi] Kho hàng hóa rỗng." << endl;
+        return;
+    }
+    bool found = false;
+    try
+    {
+        for (int i = 0; i < this->soluonghang; i++)
+        {
+            if (this->kho[i]->getdonvitinh().find(donvitinh) != string::npos)
+            {
+                this->kho[i]->show();
+                found = true;
+            }
+        }
+        if (!found)
+        {
+            throw runtime_error("[Lỗi] Không tìm thấy hàng hóa với đơn vị tính: " + donvitinh);
+        }
+    }
+    catch (const runtime_error &e)
+    {
+        cout << e.what() << endl;
+    }
+}
+// Delete
+void Kho::deleteByMaHang(const string &mahang)
+{
+    try
+    {
+        if (kho.empty())
+        {
+            throw runtime_error("[Lỗi] Kho hàng hóa rỗng.");
+        }
+        int index = searchByMaHang(mahang);
+        if (index != -1)
+        {
+            kho.erase(kho.begin() + index);
+            soluonghang = kho.Size();
+            cout << "[OK] Đã xóa hàng hóa với mã: " << mahang << endl;
+            this->save_kho = 0;
+        }
+    }
+    catch (const runtime_error &e)
+    {
+        cout << e.what() << endl;
+    }
+}
+void Kho::update()
+{
+    if (kho.empty())
+    {
+        cout << "[Lỗi] Kho hàng hóa rỗng." << endl;
+        return;
+    }
+
+    string mahang;
+    int index = -1;
+    while (true)
+    {
+        cout << "Nhập mã hàng cần cập nhật: ";
+        getline(cin, mahang);
+        mahang = toUpperString(mahang);
+        if (mahang.empty())
+        {
+            cout << "[Lỗi] Mã hàng không được để trống.\n";
+            continue;
+        }
+        index = searchByMaHang(mahang);
+        if (index != -1)
+            break;
+    }
+
+    auto &hanghoa = kho[index];
+    cout << "Nhập thông tin mới cho hàng hóa (để trống để giữ nguyên):" << endl;
+
+    string tenhang, donvitinh, sl_str, gia_str, thuoctinh;
+    long long sl_moi = hanghoa->getsoluong();
+    long long gia_moi = hanghoa->getdongia();
+
+    cout << "Tên hàng (" << hanghoa->gettenhang() << "): ";
+    getline(cin, tenhang);
+
+    cout << "Đơn vị tính (" << hanghoa->getdonvitinh() << "): ";
+    getline(cin, donvitinh);
+
+    while (true)
+    {
+        cout << "Nhập +/- để tăng/giảm số lượng hoặc nhập số mới để thay thế\n";
+        cout << "Số lượng (" << hanghoa->getsoluong() << "): ";
+        getline(cin, sl_str);
+        if (sl_str.empty())
+            break;
+        try
+        {
+            long long val = stringToLL(sl_str);
+            long long temp = (sl_str[0] == '+' || sl_str[0] == '-')
+                                 ? (hanghoa->getsoluong() + val)
+                                 : val;
+            if (temp < 0)
+            {
+                cout << "[Lỗi] Số lượng tồn sau cập nhật không được âm.\n";
+                continue;
+            }
+            sl_moi = temp;
+            break;
+        }
+        catch (const exception &)
+        {
+            cout << "[Lỗi] Vui lòng nhập số nguyên hợp lệ.\n";
+        }
+    }
+
+    while (true)
+    {
+        cout << "Nhập +/- để tăng/giảm đơn giá hoặc nhập số mới để thay thế\n";
+        cout << "Đơn giá (" << hanghoa->getdongia() << "): ";
+        getline(cin, gia_str);
+        if (gia_str.empty())
+            break;
+        try
+        {
+            long long val = stringToLL(gia_str);
+            long long temp = (gia_str[0] == '+' || gia_str[0] == '-')
+                                 ? (hanghoa->getdongia() + val)
+                                 : val;
+            if (temp <= 0)
+            {
+                cout << "[Lỗi] Đơn giá phải lớn hơn 0.\n";
+                continue;
+            }
+            gia_moi = temp;
+            break;
+        }
+        catch (const exception &)
+        {
+            cout << "[Lỗi] Vui lòng nhập số nguyên hợp lệ.\n";
+        }
+    }
+
+    cout << "Thuộc tính (" << hanghoa->getthuoctinh() << "): ";
+    getline(cin, thuoctinh);
+
+    if (!tenhang.empty())
+        hanghoa->settenhang(tenhang);
+    if (!donvitinh.empty())
+        hanghoa->setdonvitinh(donvitinh);
+    if (!sl_str.empty())
+        hanghoa->setsoluong(sl_moi);
+    if (!gia_str.empty())
+        hanghoa->setdongia(gia_moi);
+    if (!thuoctinh.empty())
+        hanghoa->setthuoctinh(thuoctinh);
+
+    cout << "[OK] Cập nhật hàng hóa thành công!" << endl;
+    this->save_kho = 0;
+}
+void Kho::thanhtien()
+{
+    for (int i = 0; i < this->kho.Size(); i++)
+    {
+        cout << left << setw(10) << this->kho[i]->getmahang()
+             << setw(22) << this->kho[i]->gettenhang()
+             << setw(30) << this->kho[i]->getsoluong() * this->kho[i]->getdongia() << endl;
+    }
+}
+long long Kho::tongtien() const
+{
+    long long sum = 0;
+    for (int i = 0; i < this->soluonghang; i++)
+    {
+        sum += this->kho[i]->getdongia() * this->kho[i]->getsoluong();
+    }
+    return sum;
+}
+// Canh bao
+void Kho::canhbao_sl()
+{
+    bool check = 0;
+    for (int i = 0; i < this->soluonghang; i++)
+    {
+        if (this->kho[i]->getsoluong() < 10)
+        {
+            cout << "Mặt hàng " << this->kho[i]->gettenhang() << " sắp hết!" << endl;
+            check = 1;
+        }
+    }
+    if (!check)
+        cout << "Không có mặt hàng nào sắp hết" << endl;
+}
+
+// GETTER
+int &Kho::getsoluonghang()
+{
+    return this->soluonghang;
+}
+MyVector<unique_ptr<Hanghoa>> &Kho::getkho()
+{
+    return this->kho;
+}
+// Setter
+void Kho::setsoluonghang(const int &sl)
+{
+    this->soluonghang = sl;
+}
+
+
+===== C:\Users\LEGION\PBL2\Cpp\Ncc.cpp =====
+#include "Ncc.h"
+#include "../Header/transfer.h"
+
+using namespace std;
+
+Ncc::Ncc() : loaincc(""), mancc(""), tenncc(""), sdtncc(""), diachincc(""), masothue("") {}
+
+Ncc::~Ncc() {}
+
+Ncc::Ncc(const string &ma, const string &ten, const string &sdt, const string &dc)
+    : loaincc(""), mancc(ma), tenncc(ten), sdtncc(sdt), diachincc(dc), masothue("") {}
+
+// GETTER
+string Ncc::getloai() const { return loaincc; }
+string Ncc::getmancc() const { return mancc; }
+string Ncc::gettenncc() const { return tenncc; }
+string Ncc::getsdtncc() const { return sdtncc; }
+string Ncc::getdiachincc() const { return diachincc; }
+string Ncc::getmasothue() const { return masothue; }
+
+// SETTER
+void Ncc::setloaincc(const string &loai) { loaincc = loai; }
+void Ncc::setmancc(const string &ma) { mancc = ma; }
+void Ncc::settenncc(const string &ten) { tenncc = ten; }
+void Ncc::setsdtncc(const string &sdt) { sdtncc = sdt; }
+void Ncc::setdiachincc(const string &dc) { diachincc = dc; }
+void Ncc::setmasothue(const string &mst) { masothue = mst; }
+
+void Ncc::nhap_thong_tin()
+{
+    while (true)
+    {
+        cout << "Nhập tên nhà cung cấp: ";
+        getline(cin, this->tenncc);
+
+        if (!this->tenncc.empty())
+            break;
+        cout << "[Lỗi] Tên NCC rỗng" << endl;
+    }
+    while (true)
+    {
+
+        cout << "Nhập địa chỉ: ";
+        getline(cin, this->diachincc);
+        if (!this->diachincc.empty())
+            break;
+        cout << "[Lỗi] Đại chỉ NCC rỗng" << endl;
+    }
+    while (true)
+    {
+
+        cout << "Nhập số điện thoại: ";
+        getline(cin, this->sdtncc);
+        if (!this->sdtncc.empty())
+        {
+            if(this->loaincc == "TN")
+            {
+                if(this->sdtncc.size() == 10) break;
+                else cout << "[Lỗi] SĐT NCC trong nước phải là 10 số" << endl;
+            }
+            else break;
+        }
+        else cout << "[Lỗi] SĐT NCC rỗng" << endl;
+    }
+    while(true){
+        cout << "Nhập mã số thuế: ";
+        getline(cin,this->masothue);
+        if(!this->masothue.empty()) break;
+        cout << "[Lỗi] Mã số thuế rỗng" << endl;
+    }
+}
+
+void Ncc::nhap()
+{
+    while (true)
+    {
+
+        cout << "Nhập mã nhà cung cấp: ";
+        getline(cin, this->mancc);
+        if (!this->mancc.empty())
+            break;
+        cout << "[Lỗi] Mã NCC rỗng" << endl;
+    }
+    this->mancc = toUpperString(this->mancc);
+    this->nhap_thong_tin();
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\NccQuocTe.cpp =====
+#include "NccQuocTe.h"
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+
+NccQuocTe::NccQuocTe() : Ncc(), quocgia("") { loaincc = "QT"; }
+
+NccQuocTe::NccQuocTe(const string &ma, const string &ten, const string &sdt, const string &dc, const string &mst, const string &qg)
+    : Ncc(ma, ten, sdt, dc), quocgia(qg)
+{
+    loaincc = "QT";
+    masothue = mst;
+}
+
+void NccQuocTe::show() const
+{
+    cout << left
+         << setw(6) << "QT"
+         << setw(10) << this->mancc
+         << setw(32) << this->tenncc
+         << setw(15) << this->sdtncc
+         << setw(25) << this->diachincc
+         << setw(15) << this->quocgia << endl;
+}
+string NccQuocTe::getmasothue() const
+{
+    return masothue;
+}
+
+string NccQuocTe::getquocgia() const
+{
+    return quocgia;
+}
+
+void NccQuocTe::nhap_thong_tin()
+{
+    Ncc::nhap_thong_tin();
+    while (true)
+    {
+
+        cout << "Nhập quốc gia: ";
+        getline(cin, this->quocgia);
+        if (!this->quocgia.empty())
+            break;
+        cout << "[Lỗi] Quốc gia rỗng" << endl;
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\NccTrongNuoc.cpp =====
+#include "NccTrongNuoc.h"
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+
+NccTrongNuoc::NccTrongNuoc() : Ncc() { loaincc = "TN"; }
+
+NccTrongNuoc::NccTrongNuoc(const string &ma, const string &ten, const string &sdt, const string &dc, const string &mst)
+    : Ncc(ma, ten, sdt, dc)
+{
+    loaincc = "TN";
+    masothue = mst;
+}
+
+void NccTrongNuoc::show() const
+{
+
+    cout << left
+         << setw(6) << "TN"
+         << setw(10) << this->mancc
+         << setw(32) << this->tenncc
+         << setw(15) << this->sdtncc
+         << setw(25) << this->diachincc
+         << setw(15) << this->masothue
+         << setw(20) << this->tinhthanh << endl;
+}
+string NccTrongNuoc::getmasothue() const
+{
+    return masothue;
+}
+string NccTrongNuoc::gettinhthanh() const
+{
+    return this->tinhthanh;
+}
+void NccTrongNuoc::nhap_thong_tin()
+{
+    Ncc::nhap_thong_tin();
+    while (true)
+    {
+        cout << "Nhập tỉnh/thành phố: ";
+        getline(cin, this->tinhthanh);
+        if (!this->tinhthanh.empty())
+            break;
+        cout << "[Lỗi] Tỉnh thành rỗng" << endl;
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\Phieunhap.cpp =====
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include "MyVector.h"
+#include <memory>
+#include "Phieunhap.h"
+#include "Dsphieunhap.h"
+#include "../Header/transfer.h"
+
+using namespace std;
+
+Phieunhap::Phieunhap() : soluonghh(0) {}
+
+Phieunhap::~Phieunhap() {}
+
+Phieunhap::Phieunhap(const string &maphieu, const Date &ngay, int soluong)
+    : maphieu(maphieu), ngaynhap(ngay), soluonghh(soluong) {}
+
+string Phieunhap::getmaphieu() const
+{
+    return this->maphieu;
+}
+
+Date Phieunhap::getngay() const
+{
+    return this->ngaynhap;
+}
+
+int Phieunhap::getsoluong() const
+{
+    return this->soluonghh;
+}
+MyVector<Chitietphieunhap> &Phieunhap::getPN()
+{
+    return this->PN;
+}
+
+void Phieunhap::setmaphieu(const string &maphieu)
+{
+    this->maphieu = maphieu;
+}
+void Phieunhap::setngay(const Date &ngay)
+{
+    this->ngaynhap = ngay;
+}
+
+void Phieunhap::setsoluong(int soluong)
+{
+    this->soluonghh = soluong;
+}
+void Phieunhap::setPN(const MyVector<Chitietphieunhap> &PN)
+{
+    this->PN = PN;
+}
+
+void docfile(Phieunhap &pn, const string &chitiet)
+{
+    ifstream f(chitiet);
+    if (!f.is_open())
+    {
+        cout << "[Lỗi] Không thể mở file chi tiết: " << chitiet << endl;
+        return;
+    }
+
+    pn.PN.clear();
+
+    string line;
+    while (getline(f, line))
+    {
+        if (!line.empty() && line.back() == '\r')
+            line.pop_back();
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string maphieu, mahang, mancc, sl, gia;
+        long long soluong, dongia;
+        getline(ss, maphieu, '|');
+        getline(ss, mahang, '|');
+        getline(ss, mancc, '|');
+        getline(ss, sl, '|');
+        getline(ss, gia, '|');
+        soluong = stoll(sl);
+        dongia = stoll(gia);
+        if (toUpperString(maphieu) == pn.getmaphieu())
+        {
+            Chitietphieunhap temp;
+            temp.setmahang(toUpperString(mahang));
+            temp.setmancc(toUpperString(mancc));
+            temp.setsoluongnhap(soluong);
+            temp.setdongianhap(dongia);
+            pn.PN.push_back(temp);
+        }
+    }
+    f.close();
+}
+
+void luufile(Phieunhap &pn, const string &filename)
+{
+    ofstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "[Lỗi] Không thể mở file" << endl;
+        return;
+    }
+    for (int i = 0; i < pn.getsoluong(); i++)
+    {
+        file << toUpperString(pn.getmaphieu()) << "|"
+             << toUpperString(pn.PN[i].getmahang()) << "|"
+             << pn.PN[i].getmancc() << "|"
+             << pn.PN[i].getsoluongnhap() << "|"
+             << pn.PN[i].getdongianhap() << endl;
+    }
+    pn.save_PN = 1;
+    cout << "[OK] Lưu file thành công" << endl;
+    file.close();
+}
+
+// cost
+long long cost_PN(Phieunhap &pn)
+{
+    long long cost = 0;
+    for (int i = 0; i < pn.PN.Size(); i++)
+    {
+        cost += pn.getPN()[i].thanhtien();
+    }
+    return cost;
+}
+
+void Phieunhap::show() const
+{
+    cout << "Mã phiếu: " << this->getmaphieu() << endl
+         << "Ngày nhập: " << this->getngay() << endl
+         << "Số lượng hàng hóa trong phiếu: " << this->getsoluong() << endl;
+    cout << left
+         << setw(12) << "Ma Hang"
+         << setw(12) << "Ma NCC"
+         << setw(15) << "So Luong"
+         << setw(15) << "Don Gia"
+         << setw(25) << "Thành Tiền" << endl;
+    cout << string(65, '-') << endl;
+
+    for (int i = 0; i < this->PN.Size(); i++)
+    {
+        this->PN[i].show();
+    }
+    cout << string(65, '=') << endl;
+}
+
+// them
+int Phieunhap::check_mahang_ncc(const string mahang, const string mancc)
+{
+    for (int i = 0; i < this->PN.Size(); i++)
+    {
+        if (this->PN[i].getmahang() == mahang && this->PN[i].getmancc() == mancc)
+            return i;
+    }
+    return -1;
+}
+bool Phieunhap::add_1hh(Kho &kho, qlncc &ncc, Dsphieunhap *ds)
+{
+    string mahang, mancc, sl, gia;
+    long long soluong = 0, dongia = 0;
+
+    while (true)
+    {
+        while (true)
+        {
+            cout << "Nhập mã hàng: ";
+            getline(cin, mahang);
+            mahang = toUpperString(mahang);
+            if (mahang.empty())
+            {
+                cout << "[Lỗi] Mã hàng không được để trống.\n";
+                continue;
+            }
+
+            if (kho.check_ma(mahang) == false)
+            {
+                break;
+            }
+            else
+            {
+                cout << "[!] Mã hàng \"" << mahang << "\" chưa có trong kho.\n";
+                cout << "Bạn có muốn thêm mặt hàng mới này vào kho luôn không? (Y/y để thêm - phím khác để nhập lại mã): ";
+                string chon;
+                getline(cin, chon);
+                if (chon == "Y" || chon == "y")
+                {
+                    kho.add(mahang);
+                    break;
+                }
+            }
+        }
+        while (true)
+        {
+            cout << "Nhập mã nhà cung cấp: ";
+            getline(cin, mancc);
+            mancc = toUpperString(mancc);
+            if (mancc.empty())
+            {
+                cout << "[Lỗi] Mã nhà cung cấp không được để trống.\n";
+                continue;
+            }
+
+            if (ncc.get_index_mancc(mancc) != -1)
+            {
+                break;
+            }
+            else
+            {
+                cout << "[!] Mã nhà cung cấp \"" << mancc << "\" chưa có trong hệ thống.\n";
+                cout << "Bạn có muốn thêm nhà cung cấp mới này luôn không? (Y/y để thêm - phím khác để nhập lại mã): ";
+                string chon;
+                getline(cin, chon);
+                if (chon == "Y" || chon == "y")
+                {
+                    ncc.add(mancc);
+                    break;
+                }
+            }
+        }
+
+        int idx_hh_kho = kho.searchByMaHang(mahang);
+        int index = check_mahang_ncc(mahang, mancc);
+        if (index != -1)
+        {
+            cout << "[!] Mặt hàng " << mahang << " của NCC " << mancc << " đã có trong phiếu!\n";
+            cout << "    -> Hiện tại: SL = " << this->PN[index].getsoluongnhap()
+                 << " | Đơn giá = " << this->PN[index].getdongianhap() << " VND\n";
+            cout << "Chọn hướng xử lý:\n";
+            cout << "  1. Điều chỉnh số lượng (giữ nguyên đơn giá cũ)\n";
+            cout << "  2. Sửa lại đơn giá của dòng này (nếu nhập nhầm giá)\n";
+            cout << "  3. Thêm dòng mới với đơn giá khác (nhập lô mới)\n";
+            cout << "  0. Nhập lại mã hàng và NCC khác\n";
+
+            string chon_xl;
+            cout << "Lựa chọn của bạn: ";
+            getline(cin, chon_xl);
+
+            if (chon_xl == "1")
+            {
+                while (true)
+                {
+                    cout << "Nhập số lượng tăng (+x), giảm (-x) hoặc thay đổi (không dấu): ";
+                    string sl_nhap;
+                    getline(cin, sl_nhap);
+
+                    if (sl_nhap.empty())
+                    {
+                        cout << "[Lỗi] Không được để trống.\n";
+                        continue;
+                    }
+
+                    try
+                    {
+                        long long val = stringToLL(sl_nhap);
+                        long long sl_cu = this->PN[index].getsoluongnhap();
+                        long long sl_moi = (sl_nhap[0] == '-' || sl_nhap[0] == '+') ? (sl_cu + val) : val;
+
+                        if (sl_moi <= 0)
+                        {
+                            cout << "[Lỗi] Số lượng sau điều chỉnh phải lớn hơn 0. Xin hãy nhập lại.\n";
+                            continue;
+                        }
+
+                        this->PN[index].setsoluongnhap(sl_moi);
+                        if (idx_hh_kho != -1)
+                        {
+                            long long chenh_lech = sl_moi - sl_cu;
+                            long long ton_hien_tai = kho.getkho()[idx_hh_kho]->getsoluong();
+                            kho.getkho()[idx_hh_kho]->setsoluong(ton_hien_tai + chenh_lech);
+                        }
+
+                        cout << "[OK] Cập nhật số lượng thành công.\n";
+                        return false;
+                    }
+                    catch (const exception &e)
+                    {
+                        cout << "[Lỗi] Vui lòng chỉ nhập số nguyên hợp lệ.\n";
+                    }
+                }
+            }
+            else if (chon_xl == "2")
+            {
+                while (true)
+                {
+                    cout << "Nhập đơn giá mới: ";
+                    string gia_moi_str;
+                    getline(cin, gia_moi_str);
+                    try
+                    {
+                        long long gia_moi = stringToLL(gia_moi_str);
+                        if (gia_moi <= 0)
+                        {
+                            cout << "[Lỗi] Đơn giá phải lớn hơn 0. Xin hãy nhập lại.\n";
+                            continue;
+                        }
+
+                        this->PN[index].setdongianhap(gia_moi);
+                        cout << "[OK] Cập nhật đơn giá thành công.\n";
+                        return false;
+                    }
+                    catch (const exception &e)
+                    {
+                        cout << "[Lỗi] Định dạng không hợp lệ! Vui lòng chỉ nhập số nguyên.\n";
+                    }
+                }
+            }
+            else if (chon_xl == "3")
+            {
+                cout << "-> Tiến hành nhập số lượng và đơn giá mới cho lô hàng này:\n";
+            }
+            else
+            {
+                continue;
+            }
+        }
+        while (true)
+        {
+            cout << "Nhập số lượng nhập: ";
+            getline(cin, sl);
+            try
+            {
+                soluong = stringToLL(sl);
+                if (soluong <= 0)
+                {
+                    cout << "[Lỗi] Số lượng phải lớn hơn 0. Xin hãy nhập lại.\n";
+                    continue;
+                }
+                break;
+            }
+            catch (const exception &e)
+            {
+                cout << "[Lỗi] Định dạng không hợp lệ! Vui lòng chỉ nhập số nguyên.\n";
+            }
+        }
+        dongia = kho.getkho()[kho.searchByMaHang(mahang)]->getdongia();
+        this->PN.push_back(Chitietphieunhap(mahang, mancc, soluong, dongia));
+        this->soluonghh = static_cast<int>(this->PN.Size());
+
+        if (idx_hh_kho != -1)
+        {
+            long long ton_hien_tai = kho.getkho()[idx_hh_kho]->getsoluong();
+            kho.getkho()[idx_hh_kho]->setsoluong(ton_hien_tai + soluong);
+        }
+
+        if (ds != nullptr)
+        {
+            int index_1 = ds->get_index_maphieu(this->getmaphieu());
+            if (index_1 != -1)
+            {
+                ds->getdsPN()[index_1].setsoluong(static_cast<int>(this->PN.Size()));
+            }
+        }
+        this->save_PN = 0;
+        cout << "[OK] Thêm hàng hóa mới vào phiếu nhập " << this->getmaphieu() << " thành công.\n";
+        break;
+    }
+
+    return true;
+}
+void Phieunhap::add_nhh(const int &n, Kho &kho, qlncc &ncc, Dsphieunhap *ds)
+{
+    for (int i = 0; i < n; i++)
+    {
+        if (this->add_1hh(kho, ncc, ds) == false)
+            i--;
+    }
+    cout << "[OK] Thêm " << n << " hàng hóa vào phiếu nhập " << this->getmaphieu() << " thành công" << endl;
+}
+void Phieunhap::sortByMaHang(MyVector<Chitietphieunhap> &PN, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = PN[high].getmahang();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (PN[j].getmahang() < pivot)
+            {
+                i++;
+                swap(PN[i], PN[j]);
+            }
+        }
+        swap(PN[i + 1], PN[high]);
+        int pi = i + 1;
+        sortByMaHang(PN, low, pi - 1);
+        sortByMaHang(PN, pi + 1, high);
+        this->save_PN = 0;
+    }
+}
+void Phieunhap::sortByMaNCC(MyVector<Chitietphieunhap> &PN, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = PN[high].getmancc();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (PN[j].getmancc() < pivot)
+            {
+                i++;
+                swap(PN[i], PN[j]);
+            }
+        }
+        swap(PN[i + 1], PN[high]);
+        int pi = i + 1;
+        sortByMaNCC(PN, low, pi - 1);
+        sortByMaNCC(PN, pi + 1, high);
+        this->save_PN = 0;
+    }
+}
+void Phieunhap::sortBySoLuong(MyVector<Chitietphieunhap> &PN, int low, int high)
+{
+    if (low < high)
+    {
+        long long pivot = PN[high].getsoluongnhap();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (PN[j].getsoluongnhap() < pivot)
+            {
+                i++;
+                swap(PN[i], PN[j]);
+            }
+        }
+        swap(PN[i + 1], PN[high]);
+        int pi = i + 1;
+        sortBySoLuong(PN, low, pi - 1);
+        sortBySoLuong(PN, pi + 1, high);
+        this->save_PN = 0;
+    }
+}
+void Phieunhap::sortByDonGia(MyVector<Chitietphieunhap> &PN, int low, int high)
+{
+    if (low < high)
+    {
+        long long pivot = PN[high].getdongianhap();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (PN[j].getdongianhap() < pivot)
+            {
+                i++;
+                swap(PN[i], PN[j]);
+            }
+        }
+        swap(PN[i + 1], PN[high]);
+        int pi = i + 1;
+        sortByDonGia(PN, low, pi - 1);
+        sortByDonGia(PN, pi + 1, high);
+        this->save_PN = 0;
+    }
+}
+void Phieunhap::update(Kho &kho, qlncc &ql)
+{
+    if (this->PN.empty())
+    {
+        cout << "[Lỗi] Phiếu nhập rỗng." << endl;
+        return;
+    }
+
+    string mahang;
+    cout << "Nhập mã hàng cần cập nhật: ";
+    getline(cin, mahang);
+    mahang = toUpperString(mahang);
+
+    int index = -1;
+    for (int i = 0; i < this->PN.Size(); i++)
+    {
+        if (this->PN[i].getmahang() == mahang)
+        {
+            index = i;
+        }
+    }
+
+    if (static_cast<int>(index) == -1)
+    {
+        cout << "[Lỗi] Không tìm thấy hàng hóa với mã: " << mahang << endl;
+        return;
+    }
+
+    Chitietphieunhap &chitiet = this->PN[index];
+    long long sl_cu = chitiet.getsoluongnhap();
+    long long gia_cu = chitiet.getdongianhap();
+
+    cout << "Nhập thông tin mới cho hàng hóa trong phiếu (để trống để giữ nguyên):" << endl;
+    string mancc, sl_str, gia_str;
+
+    while (true)
+    {
+        cout << "Mã NCC (" << chitiet.getmancc() << "): ";
+        getline(cin, mancc);
+        if (mancc.empty())
+            break;
+        if (ql.get_index_mancc(mancc)!= -1)
+            break;
+        cout << "[Lỗi] Mã nhà cung cấp không tồn tại" << endl;
+    }
+
+    cout << "Nhập +/- để tăng/giảm số lượng hoặc nhập số bình thường để cập nhật số lượng mới" << endl;
+    cout << "Số lượng nhập (" << sl_cu << "): ";
+    getline(cin, sl_str);
+    cout << "Nhập +/- để tăng/giảm đơn giá hoặc nhập số bình thường để cập nhật đơn giá mới" << endl;
+    cout << "Đơn giá nhập (" << gia_cu << "): ";
+    getline(cin, gia_str);
+    if (!sl_str.empty())
+    {
+        try
+        {
+            long long sl_moi = 0;
+            if (sl_str[0] == '-' || sl_str[0] == '+')
+            {
+                sl_moi = sl_cu + stringToLL(sl_str);
+            }
+            else
+            {
+                sl_moi = stringToLL(sl_str);
+            }
+
+            if (sl_moi <= 0)
+            {
+                cout << "[Lỗi] Số lượng nhập mới phải lớn hơn 0. Hủy cập nhật số lượng!" << endl;
+                return;
+            }
+
+            long long chenh_lech = sl_moi - sl_cu;
+            int idx_kho = kho.searchByMaHang(mahang);
+            if (idx_kho != -1)
+            {
+                long long ton_hien_tai = kho.getkho()[idx_kho]->getsoluong();
+                if (ton_hien_tai + chenh_lech < 0)
+                {
+                    cout << "[Lỗi] Tồn kho hiện tại (" << ton_hien_tai << ") không đủ để giảm bớt " << -chenh_lech << "." << endl;
+                    return;
+                }
+                kho.getkho()[idx_kho]->setsoluong(ton_hien_tai + chenh_lech);
+            }
+
+            chitiet.setsoluongnhap(sl_moi);
+        }
+        catch (const exception &)
+        {
+            cout << "[Lỗi] Định dạng số lượng không hợp lệ!" << endl;
+            return;
+        }
+    }
+    if (!gia_str.empty())
+    {
+        try
+        {
+            long long gia_moi = 0;
+            if (gia_str[0] == '-' || gia_str[0] == '+')
+            {
+                gia_moi = gia_cu + stringToLL(gia_str);
+            }
+            else
+            {
+                gia_moi = stringToLL(gia_str);
+            }
+
+            if (gia_moi <= 0)
+            {
+                cout << "[Lỗi] Đơn giá nhập mới phải lớn hơn 0. Hủy cập nhật đơn giá!" << endl;
+                return;
+            }
+
+            chitiet.setdongianhap(gia_moi);
+        }
+        catch (const exception &)
+        {
+            cout << "[Lỗi] Định dạng đơn giá không hợp lệ!" << endl;
+            return;
+        }
+    }
+
+    if (!mancc.empty())
+    {
+        chitiet.setmancc(toUpperString(mancc));
+    }
+    this->save_PN = 0;
+    cout << "[OK] Cập nhật hàng hóa trong phiếu nhập thành công!" << endl;
+}
+
+void Phieunhap::deleteByMaHang(const string &mahang, Kho &kho, Dsphieunhap &ds)
+{
+    try
+    {
+        if (this->PN.empty())
+        {
+            throw runtime_error("[Lỗi] Phiếu nhập rỗng.");
+        }
+
+        string ma_upper = toUpperString(mahang);
+        int index = -1;
+        for (int i = 0; i < this->PN.Size(); i++)
+        {
+            if (this->PN[i].getmahang() == ma_upper)
+            {
+                index = i;
+            }
+        }
+
+        if (static_cast<int>(index) == -1)
+        {
+            throw runtime_error("[Lỗi] Không tìm thấy hàng hóa với mã: " + ma_upper);
+        }
+
+        long long sl_xoa = this->PN[index].getsoluongnhap();
+        int idx_kho = kho.searchByMaHang(ma_upper);
+        if (idx_kho != -1)
+        {
+            long long ton_hien_tai = kho.getkho()[idx_kho]->getsoluong();
+            long long ton_moi = (ton_hien_tai - sl_xoa < 0) ? 0 : (ton_hien_tai - sl_xoa);
+            kho.getkho()[idx_kho]->setsoluong(ton_moi);
+        }
+
+        this->PN.erase(this->PN.begin() + index);
+        this->soluonghh = static_cast<int>(this->PN.Size());
+        if (ds.get_index_maphieu(this->getmaphieu()) != -1)
+            ds.getdsPN()[ds.get_index_maphieu(this->getmaphieu())].setsoluong(ds.getdsPN()[ds.get_index_maphieu(this->getmaphieu())].getsoluong() - 1);
+    
+        this->save_PN = 0;
+        cout << "[OK] Đã xóa hàng hóa với mã: " << ma_upper << endl;
+    }
+    catch (const runtime_error &e)
+    {
+        cout << e.what() << endl;
+    }
+}
+static string toLowerCase_PN(string str)
+{
+    for (char &c : str)
+    {
+        c = tolower(c);
+    }
+    return str;
+}
+
+void Phieunhap::searchByMaHang(const string &ma) const
+{
+    bool found = false;
+    string searchMa = toLowerCase_PN(ma);
+
+    for (int i = 0; i < this->PN.Size(); i++)
+    {
+        string currentMa = toLowerCase_PN(this->PN[i].getmahang());
+
+        if (currentMa.find(searchMa) != string::npos)
+        {
+            if (!found)
+            {
+                cout << left
+                     << setw(12) << "Ma Hang"
+                     << setw(12) << "Ma NCC"
+                     << setw(15) << "So Luong"
+                     << setw(15) << "Don Gia" << endl;
+                cout << string(65, '-') << endl;
+            }
+            this->PN[i].show();
+            found = true;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "[Lỗi] Không tìm thấy hàng hóa có mã chứa từ khóa: " << ma << endl;
+    }
+    else
+    {
+        cout << string(65, '=') << endl;
+    }
+}
+
+
+===== C:\Users\LEGION\PBL2\Cpp\qlncc.cpp =====
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <algorithm>
+#include "qlncc.h"
+#include "NccTrongNuoc.h"
+#include "NccQuocTe.h"
+#include "../Header/transfer.h"
+#include "../Header/menu.h"
+
+using namespace std;
+
+qlncc::qlncc() : soluong_ncc(0), sort_ma(0) {}
+qlncc::~qlncc() {}
+string toLowerCase(string str)
+{
+    for (char &c : str)
+    {
+        c = tolower(c);
+    }
+    return str;
+}
+void docfile(qlncc &ql, const string &filename)
+{
+    ifstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "Khong the mo file ncc: " << filename << endl;
+        return;
+    }
+
+    ql.ql_ncc.clear();
+    string line;
+    while (getline(file, line))
+    {
+        if (!line.empty() && line.back() == '\r')
+            line.pop_back();
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string loai, ma, ten, sdt, dc, mathue, extra;
+
+        getline(ss, loai, '|');
+        getline(ss, ma, '|');
+        getline(ss, ten, '|');
+        getline(ss, sdt, '|');
+        getline(ss, dc, '|');
+        getline(ss, mathue, '|');
+        getline(ss, extra, '|');
+        ma = toUpperString(ma);
+        if (loai == "TN")
+        {
+            ql.ql_ncc.push_back(make_unique<NccTrongNuoc>(ma, ten, sdt, dc, mathue));
+        }
+        else if (loai == "QT")
+        {
+            ql.ql_ncc.push_back(make_unique<NccQuocTe>(ma, ten, sdt, dc, mathue, extra));
+        }
+    }
+    ql.soluong_ncc = ql.ql_ncc.Size();
+    if (ql.soluong_ncc > 0)
+    {
+        ql.sortByMaNCC(ql.ql_ncc, 0, ql.soluong_ncc - 1);
+        ql.save_Ncc = 1;
+    }
+    cout << "Doc file NCC thanh cong!" << endl;
+}
+
+void qlncc::show() const
+{
+    cout << "So luong nha cung cap: " << this->soluong_ncc << endl;
+    cout << string(110, '-') << endl;
+    cout << left
+         << setw(6) << "Loại"
+         << setw(10) << "Mã NCC"
+         << setw(32) << "Tên NCC"
+         << setw(15) << "SDT"
+         << setw(25) << "Địa chỉ"
+         << setw(15) << "Thông tin thêm" << endl;
+    cout << string(110, '-') << endl;
+    for (int i = 0; i < ql_ncc.Size(); i++)
+    {
+        ql_ncc[i]->show();
+    }
+    cout << string(110, '=') << endl;
+}
+void qlncc::add(const string &mancc)
+{
+    int loai = 0;
+    while (true)
+    {
+        if (readInt("Chọn loại nhà cung cấp mới (1. Trong nước / 2. Quốc tế): ", loai) && (loai == 1 || loai == 2))
+        {
+            break;
+        }
+        cout << "[Lỗi] Vui lòng chỉ chọn 1 hoặc 2.\n";
+    }
+
+    unique_ptr<Ncc> ncc_moi;
+    if (loai == 1)
+    {
+        ncc_moi = make_unique<NccTrongNuoc>();
+    }
+    else
+    {
+        ncc_moi = make_unique<NccQuocTe>();
+    }
+
+    ncc_moi->setmancc(mancc);
+    ncc_moi->nhap_thong_tin();
+
+    this->ql_ncc.push_back(move(ncc_moi));
+    this->soluong_ncc = static_cast<int>(this->ql_ncc.Size());
+    this->sortByMaNCC(this->ql_ncc, 0 , this->ql_ncc.Size()-1);
+    this->save_Ncc = 0;
+    cout << "[OK] Đã tạo nhà cung cấp \"" << mancc << "\" vào hệ thống.\n";
+}
+void qlncc::update()
+{
+    string ma;
+    cout << "Nhap ma NCC can cap nhat : ";
+    getline(cin, ma);
+    ma = toUpperString(ma);
+    int index = -1;
+    for (int i = 0; i < ql_ncc.Size(); i++)
+    {
+        if (ql_ncc[i]->getmancc() == ma)
+        {
+            index = static_cast<int>(i);
+            break;
+        }
+    }
+    if (index >= 0)
+    {
+        string ten, sdt, dc;
+        cout << "Nhap ten NCC moi: ";
+        getline(cin, ten);
+        cout << "Nhap SDT moi: ";
+        getline(cin, sdt);
+        cout << "Nhap dia chi moi: ";
+        getline(cin, dc);
+
+        if (!ten.empty())
+            ql_ncc[index]->settenncc(ten);
+        if (!sdt.empty())
+            ql_ncc[index]->setsdtncc(sdt);
+        if (!dc.empty())
+            ql_ncc[index]->setdiachincc(dc);
+        this->save_Ncc = 0;
+        cout << "[OK] Cap nhat thanh cong!\n";
+    }
+    else
+    {
+        cout << "Khong tim thay nha cung cap co ma: " << ma << endl;
+    }
+}
+
+void qlncc::sortByMaNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot = list_ncc[high]->getmancc();
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (list_ncc[j]->getmancc() < pivot)
+            {
+                i++;
+                swap(list_ncc[i], list_ncc[j]);
+            }
+        }
+        swap(list_ncc[i + 1], list_ncc[high]);
+        int pi = i + 1;
+        sortByMaNCC(list_ncc, low, pi - 1);
+        sortByMaNCC(list_ncc, pi + 1, high);
+        this->sort_ma=1;
+        this->save_Ncc = 0;
+    }
+}
+
+void qlncc::sortByTenNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
+{
+    if (low < high)
+    {
+
+        string pivot = toLowerCase(list_ncc[high]->gettenncc());
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (list_ncc[j]->gettenncc() < pivot)
+            {
+                i++;
+                swap(list_ncc[i], list_ncc[j]);
+            }
+        }
+        swap(list_ncc[i + 1], list_ncc[high]);
+        int pi = i + 1;
+        sortByTenNCC(list_ncc, low, pi - 1);
+        sortByTenNCC(list_ncc, pi + 1, high);
+        this->sort_ma=0;
+        this->save_Ncc = 0;
+    }
+}
+void qlncc::sortByLoaiNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
+{
+    if (low < high)
+    {
+        string pivot =  toLowerCase(list_ncc[high]->getloai());
+        int i = low - 1;
+        for (int j = low; j < high; j++)
+        {
+            if (list_ncc[j]->getloai() < pivot)
+            {
+                i++;
+                swap(list_ncc[i], list_ncc[j]);
+            }
+        }
+        swap(list_ncc[i + 1], list_ncc[high]);
+        int pi = i + 1;
+        sortByLoaiNCC(list_ncc, low, pi - 1);
+        sortByLoaiNCC(list_ncc, pi + 1, high);
+        this->save_Ncc = 0;
+        this->sort_ma=0;
+    }
+}
+void qlncc::searchByMaNCC(const string &ma) const
+{
+    bool found = false;
+    string searchMa = toLowerCase(ma);
+
+    for (int i = 0; i < ql_ncc.Size(); i++)
+    {
+        string currentMa = toLowerCase(ql_ncc[i]->getmancc());
+        if (currentMa.find(searchMa) != string::npos)
+        {
+            if (!found)
+            {
+                cout << string(95, '-') << endl;
+                cout << left << setw(8) << "Loai" << setw(12) << "Ma NCC"
+                     << setw(28) << "Ten NCC" << setw(15) << "SDT" << setw(15) << "Dia Chi"
+                     << setw(15) << "Thong tin them" << endl;
+                cout << string(95, '-') << endl;
+            }
+            ql_ncc[i]->show();
+            found = true;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "Khong tim thay nha cung cap co ma chua tu khoa: " << ma << endl;
+    }
+    else
+    {
+        cout << string(95, '=') << endl;
+    }
+}
+
+void qlncc::searchByLoaiNCC(const string &loai) const
+{
+    bool found = false;
+    string searchloai = toLowerCase(loai);
+
+    for (int i = 0; i < ql_ncc.Size(); i++)
+    {
+        string currentloai = toLowerCase(ql_ncc[i]->getloai());
+        if (currentloai.find(searchloai) != string::npos)
+        {
+            if (!found)
+            {
+                cout << string(95, '-') << endl;
+                cout << left << setw(8) << "Loai" << setw(12) << "Ma NCC"
+                     << setw(28) << "loai NCC" << setw(15) << "SDT" << setw(15) << "Dia Chi"
+                     << setw(15) << "Thong tin them" << endl;
+                cout << string(95, '-') << endl;
+            }
+            ql_ncc[i]->show();
+            found = true;
+        }
+    }
+    if (!found)
+    {
+        cout << "Khong tim thay nha cung cap co loai chua tu khoa: " << loai << endl;
+    }
+    else
+    {
+        cout << string(95, '=') << endl;
+    }
+}
+void qlncc::searchByTenNCC(const string &ten) const
+{
+    bool found = false;
+    string searchTen = toLowerCase(ten);
+
+    for (int i = 0; i < ql_ncc.Size(); i++)
+    {
+        string currentTen = toLowerCase(ql_ncc[i]->gettenncc());
+        if (currentTen.find(searchTen) != string::npos)
+        {
+            if (!found)
+            {
+                cout << string(95, '-') << endl;
+                cout << left << setw(8) << "Loai" << setw(12) << "Ma NCC"
+                     << setw(28) << "Ten NCC" << setw(15) << "SDT" << setw(15) << "Dia Chi"
+                     << setw(15) << "Thong tin them" << endl;
+                cout << string(95, '-') << endl;
+            }
+            ql_ncc[i]->show();
+            found = true;
+        }
+    }
+    if (!found)
+    {
+        cout << "Khong tim thay nha cung cap co ten chua tu khoa: " << ten << endl;
+    }
+    else
+    {
+        cout << string(95, '=') << endl;
+    }
+}
+
+void qlncc::deleteByMaNCC(const string &ma)
+{
+    for (auto it = ql_ncc.begin(); it != ql_ncc.end(); ++it)
+    {
+        if ((*it)->getmancc() == toUpperString(ma))
+        {
+            ql_ncc.erase(it);
+            soluong_ncc = ql_ncc.Size();
+            this->save_Ncc = 0;
+            cout << "Xoa nha cung cap thanh cong!\n";
+            return;
+        }
+    }
+    cout << "Khong tim thay nha cung cap co ma: " << ma << endl;
+}
+void luufile(qlncc &ql, const string &filename)
+{
+    ofstream file(filename);
+    if (!file.is_open())
+    {
+        cout << "Khong the mo file de ghi: " << filename << endl;
+        return;
+    }
+    for (const auto &ncc : ql.ql_ncc)
+    {
+        NccTrongNuoc *tn = dynamic_cast<NccTrongNuoc *>(ncc.get());
+        if (tn != nullptr)
+        {
+            file << "TN|" << tn->getmancc() << "|" << tn->gettenncc() << "|"
+                 << tn->getsdtncc() << "|" << tn->getdiachincc() << "|"
+                 << tn->getmasothue() << "|" << tn->gettinhthanh() << "\n";
+        }
+        else
+        {
+            NccQuocTe *qt = dynamic_cast<NccQuocTe *>(ncc.get());
+            if (qt != nullptr)
+            {
+                file << "QT|" << qt->getmancc() << "|" << qt->gettenncc() << "|"
+                     << qt->getsdtncc() << "|" << qt->getdiachincc() << "|"
+                     << qt->getmasothue() << "|" << qt->getquocgia() << "\n";
+            }
+        }
+    }
+    ql.save_Ncc = 1;
+    cout << "Luu file thanh cong!\n";
+}
+int qlncc::get_index_mancc(const string &ma) const
+{
+    if (this->ql_ncc.empty())
+        return -1;
+
+    string target = toUpperString(ma);
+
+    if (this->sort_ma)
+    {
+        int left = 0;
+        int right = static_cast<int>(this->ql_ncc.Size()) - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+            string midMa = this->ql_ncc[mid]->getmancc();
+
+            if (midMa == target)
+                return mid;
+            else if (midMa < target)
+                left = mid + 1;
+            else
+                right = mid - 1;
+        }
+        return -1;
+    }
+
+    for (int i = 0; i < this->soluong_ncc; i++)
+    {
+        if (this->ql_ncc[i]->getmancc() == target)
+            return i;
+    }
+    return -1;
+}
+// Getter
+int &qlncc::getsoluongncc()
+{
+    return this->soluong_ncc;
+}
+MyVector<unique_ptr<Ncc>> &qlncc::getql_ncc()
+{
+    return this->ql_ncc;
+}
+
+// Setter
+void qlncc::setsoluongncc(const int &sl)
+{
+    this->soluong_ncc = sl;
+}
+
+
+===== C:\Users\LEGION\PBL2\Cpp\ThucPham.cpp =====
+#include "ThucPham.h"
+#include <iomanip>
+#include <iostream>
+#include "../Header/Date.h"
+
+using namespace std;
+
+ThucPham::ThucPham() : Hanghoa(), ngayhethan("") {}
+
+ThucPham::ThucPham(const string &ma, const string &ten, const string &loai,
+                   const string &dvt, int sl, int gia, const string &hsd)
+    : Hanghoa(ma, ten, loai, dvt, sl, gia), ngayhethan(hsd) {}
+
+string ThucPham::getthuoctinh() const
+{
+    return ngayhethan;
+}
+void ThucPham::setthuoctinh(const string &hsd)
+{
+    ngayhethan = hsd;
+}
+void ThucPham::show()
+{
+    cout << left
+         << setw(10) << mahang
+         << setw(22) << tenhang
+         << setw(20) << loaihang
+         << setw(15) << donvitinh
+         << setw(12) << soluong
+         << setw(10) << dongia
+         << setw(15) << ngayhethan << endl;
+}
+
+void ThucPham::nhap_thong_tin()
+{
+    Date date;
+    Hanghoa::nhap_thong_tin();
+    cin >> date;
+    this->ngayhethan = Date_to_string(date);
+}
+
+===== C:\Users\LEGION\PBL2\Cpp\VatTu.cpp =====
+#include "VatTu.h"
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+
+VatTu::VatTu() : Hanghoa(), chatlieu("") {}
+
+VatTu::VatTu(const string &ma, const string &ten, const string &loai,
+             const string &dvt, int sl, int gia, const string &cl)
+    : Hanghoa(ma, ten, loai, dvt, sl, gia), chatlieu(cl) {}
+
+string VatTu::getthuoctinh() const
+{
+
+    return chatlieu;
+}
+void VatTu::setthuoctinh(const string &cl)
+{
+    chatlieu = cl;
+}
+void VatTu::show()
+{
+    cout << left
+         << setw(10) << mahang
+         << setw(22) << tenhang
+         << setw(20) << loaihang
+         << setw(15) << donvitinh
+         << setw(12) << soluong
+         << setw(10) << dongia
+         << setw(15) << chatlieu << endl;
+}
+
+void VatTu::nhap_thong_tin()
+{
+    Hanghoa::nhap_thong_tin();
+    while (true)
+    {
+        cout << "Nhập chất liệu: ";
+        getline(cin, this->chatlieu);
+        if (!this->chatlieu.empty())
+            break;
+        cout << "[Lỗi] Chất liệu rỗng" << endl;
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Data\dspn.txt =====
+PN01|15/10/2026|3
+PN02|18/10/2026|1
+PN03|20/10/2026|2
+PN05|14/10/2026|1
+
+
+===== C:\Users\LEGION\PBL2\Data\kho.txt =====
+HH03|Ban|VT|Cai|20|200000|Go
+HH01|Banh mi|TP|O|20|30000|22/02/2027
+HH08|Ghe xoay|VT|Cai|15|450000|Kim loai
+HH04|May tinh|VT|Cai|50|10000000|Cong Nghe cao
+HH02|Mi tom|TP|Goi|10|8000|12/12/2027
+HH07|Nuoc ngot|TP|Thung|80|180000|20/11/2027
+HH10|Quat may|VT|Cai|30|350000|Nhua ABS
+HH05|Sua|TP|Thung|100|150000|30/12/2026
+HH09|Tu ho so|VT|Cai|8|1200000|nhua HDPE
+HH06|Xuc xich|TP|Cai|45|25000|15/08/2027
+
+
+===== C:\Users\LEGION\PBL2\Data\ncc.txt =====
+TN|NCC03|Nha phan phoi Dien may X|0987654321|Quan 1, TP HCM|MST2983
+TN|NCC04|Cong ty TNHH Viet Nhat|0934567890|Thanh Khe, Da Nang|MST1029
+QT|NCC05|Global Tech Supply|0888111222|Seoul|9901234|Han Quoc
+QT|NCC06|Ocean Foods Inc|0899333444|Tokyo|8804567|Nhat Ban
+QT|NCC07|Euro Material Ltd|0700555666|Berlin|7709876|Duc
+
+
+===== C:\Users\LEGION\PBL2\Data\phieunhap.txt =====
+PN01|HH01|NCC02|200|19000
+PN01|HH03|NCC03|1000|2500
+PN01|HH05|NCC05|100|150000
+PN02|HH02|NCC01|50|450000
+PN03|HH04|NCC04|100|15000
+PN03|HH05|NCC01|30|120000
+PN05|HH05|NCC05|1|150000
+PN06|HH06|NCC06|1|150000
+
+
+===== C:\Users\LEGION\PBL2\Header\Chitietphieunhap.h =====
+#pragma once
+#include <string>
+
+class Chitietphieunhap {
+private:
+    std::string mahang;
+    std::string mancc;
+    long long soluongnhap;
+    long long dongianhap;
+
+public:
+    Chitietphieunhap();
+    ~Chitietphieunhap();
+    Chitietphieunhap(const std::string& mahang, const std::string& mancc, long long soluongnhap, long long dongianhap);
+
+    long long thanhtien() const;
+
+    // GETTER
+    std::string getmahang() const;
+    std::string getmancc() const;
+    long long getsoluongnhap() const;
+    long long getdongianhap() const;
+
+    // SETTER
+    void setmahang(const std::string& mahang);
+    void setmancc(const std::string& mancc);
+    void setsoluongnhap(long long soluongnhap);
+    void setdongianhap(long long dongianhap);
+
+    void show() const;
+};
+
+===== C:\Users\LEGION\PBL2\Header\Date.h =====
+#pragma once
+#include<iostream>
+using namespace std;
+class Date{
+    private:
+        int d,m,y;
+    public:
+        Date();
+        Date(int, int, int);
+        ~Date();
+        int month(int);
+        int year(int);
+
+        Date& operator++();
+        const Date operator++(int);
+        Date& operator--();
+        const Date operator--(int);
+        const Date& operator+=(const int);
+        int getd() const;
+        int getm() const;
+        int gety() const;
+        void  setd(int&);
+        void  setm(int&);
+        void  sety(int&);
+        void checkdate(int&, int&, int&);
+        friend string Date_to_string(Date);
+        friend std::ostream& operator<<(std::ostream&, const Date&);
+        friend std::istream& operator>>(std::istream&, Date&);
+        bool operator>(Date& d1);
+};
+
+===== C:\Users\LEGION\PBL2\Header\Dsphieunhap.h =====
+#pragma once
+#include <string>
+#include "MyVector.h"
+#include "Phieunhap.h"
+
+class Dsphieunhap
+{
+private:
+    int soluongphieu;
+    MyVector<Phieunhap> dsPN;
+
+public:
+    bool save_dsPN = 1;
+    bool sort_ma = 0;
+    Dsphieunhap();
+    ~Dsphieunhap();
+
+    // Getter
+    int &getsoluongphieu();
+    MyVector<Phieunhap> &getdsPN();
+
+    // setter
+    void setsoluongphieu(const int &);
+    void setdsPN(const MyVector<Phieunhap> &);
+
+    friend void docfile(Dsphieunhap &ds, const std::string &filename);
+    friend void luuphieunhap(Dsphieunhap &ds, const string &filename);
+    friend void luufile(Dsphieunhap &ds, const std::string &filename);
+
+    // Báo cáo và thống kế
+    // Thống kê hàng nhập
+    // cost
+    friend long long TK_1thang(Dsphieunhap &ds);
+    friend long long TK_1ngay(Dsphieunhap &ds);
+    friend long long TK_khoangtg(Dsphieunhap &ds);
+    void max_PN();
+    void tk_ChiPhiNhap();
+    void tk_PhieuNhapMinMax();
+    void tk_TanSuatVaGiaTB();
+
+    // Thống kê tồn kho
+    void canhbao_hsd(Kho &kho);
+
+    // Thống kê nhà cung cấp
+    void Tyle_Ncc(qlncc &n);
+    friend long long cost_PN(Phieunhap &pn);
+    long long tong_gtri_ncc(const std::string &ma);
+    void ncc_biggest(qlncc &n);
+
+    void show() const;
+    // thêm
+    int get_index_maphieu(std::string);
+    bool check_maphieu(const std::string);
+    bool check_date(const Date &);
+    void add(Kho &, qlncc &);
+    // update
+    void update();
+    // sort
+    void sortByMaPhieu(MyVector<Phieunhap> &ds, int low, int high);
+    void sortByNgayNhap(MyVector<Phieunhap> &ds, int low, int high);
+    void sortBySoLuong(MyVector<Phieunhap> &ds, int low, int high);
+
+    // find
+    void searchByMaPhieu(const std::string &ma) const;
+    void searchByNgayNhap(Date &ngay) const;
+    // delete
+    void deleteByMaPhieu(const std::string &ma);
+};
+
+===== C:\Users\LEGION\PBL2\Header\DsPN.h =====
+#pragma once
+#include <iostream>
+#include <string>
+#include "Dsphieunhap.h"
+#include "menu.h"
+
+using namespace std;
+
+inline void DsPN_function(Dsphieunhap &ds, Kho &kho, qlncc &ncc, int &choice4)
+{
+    int subchoice = -1;
+    switch (choice4)
+    {
+    case 1:
+        clear_display();
+        ds.show();
+        break;
+    case 2:
+        clear_display();
+        ds.add(kho, ncc);
+        break;
+    case 3:
+    {
+        clear_display();
+        ds.update();
+        break;
+    }
+    case 4:
+        while (true)
+        {
+            clear_display();
+            menu_DSPN_Sort();
+            if (!readInt("Nhập lựa chọn sắp xếp: ", subchoice))
+            {
+                stop_display();
+                continue;
+            }
+            int n = static_cast<int>(ds.getdsPN().Size()) - 1;
+
+            switch (subchoice)
+            {
+            case 1:
+                ds.sortByMaPhieu(ds.getdsPN(), 0, n);
+                break;
+            case 2:
+                ds.sortBySoLuong(ds.getdsPN(), 0, n);
+                break;
+            case 0:
+                return;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ\n";
+                return;
+            }
+            clear_display();
+            cout << "[OK] Sắp xếp thành công!\n\n";
+            ds.show();
+            break;
+        }
+        break;
+    case 5:
+    {
+        string ma;
+        clear_display();
+        cout << "Nhập mã phiếu cần tìm: ";
+        cin.ignore();
+        getline(cin, ma);
+        ds.searchByMaPhieu(ma);
+        break;
+    }
+    case 6:
+    {
+        string ma;
+        clear_display();
+        cout << "Nhập mã phiếu cần xóa: ";
+        getline(cin, ma);
+        ds.deleteByMaPhieu(ma);
+        break;
+    }
+    case 7:
+    {
+        luufile(ds, "Data\\dspn.txt");
+        luuphieunhap(ds, "Data\\phieunhap.txt");
+        break;
+    }
+    default:
+    {
+        clear_display();
+        cout << "[Lỗi] Lựa chọn không hợp lệ." << endl;
+        break;
+    }
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Header\Hanghoa.h =====
+#pragma once
+#include <iostream>
+#include <string>
+
+class Hanghoa
+{
+protected:
+    std::string mahang, tenhang, loaihang, donvitinh;
+    long long soluong, dongia;
+
+public:
+    Hanghoa();
+    virtual ~Hanghoa();
+    Hanghoa(const std::string &, const std::string &,
+            const std::string &, const std::string &,
+            long long, long long);
+
+    std::string getmahang() const;
+    std::string gettenhang() const;
+    std::string getloaihang() const;
+    std::string getdonvitinh() const;
+    long long getsoluong() const;
+    long long getdongia() const;
+    virtual std::string getthuoctinh() const = 0;
+
+    void setmahang(const std::string &);
+    void settenhang(const std::string &);
+    void setloaihang(const std::string &);
+    void setdonvitinh(const std::string &);
+    void setsoluong(long long);
+    void setdongia(long long);
+    virtual void setthuoctinh(const std::string &) = 0;
+
+    virtual void show() = 0;
+
+    virtual void nhap_thong_tin();
+    virtual void nhap();
+};
+
+===== C:\Users\LEGION\PBL2\Header\HH.h =====
+#pragma once
+
+#include <iostream>
+#include <string>
+#include "Kho.h"
+#include "menu.h"
+
+inline void HH_function(Kho &kho1, int choice1)
+{
+    int subChoice = -1;
+
+    switch (choice1)
+    {
+    case 1:
+        clear_display();
+        kho1.show();
+        break;
+
+        // case 2:
+        //     clear_display();
+        //     kho1.add();
+        //     break;
+
+    case 2:
+        clear_display();
+        kho1.update();
+        break;
+    case 3:
+        while (true)
+        {
+            clear_display();
+            menu_HH_Sort();
+            if (!readInt("Nhập lựa chọn sắp xếp: ", subChoice))
+            {
+                stop_display();
+                continue;
+            }
+
+            switch (subChoice)
+            {
+            case 1:
+                kho1.sortByMaHang(kho1.getkho(), 0,
+                                  static_cast<int>(kho1.getkho().Size()) - 1);
+                break;
+            case 2:
+                kho1.sortByTenHang(kho1.getkho(), 0,
+                                   static_cast<int>(kho1.getkho().Size()) - 1);
+                break;
+            case 3:
+                kho1.sortByLoaiHang(kho1.getkho(), 0,
+                                    static_cast<int>(kho1.getkho().Size()) - 1);
+                break;
+            case 4:
+                kho1.sortByDonViTinh(kho1.getkho(), 0,
+                                     static_cast<int>(kho1.getkho().Size()) - 1);
+                break;
+            case 5:
+                kho1.sortBySoLuong(kho1.getkho(), 0,
+                                   static_cast<int>(kho1.getkho().Size()) - 1);
+                break;
+            case 6:
+                kho1.sortByDonGia(kho1.getkho(), 0,
+                                  static_cast<int>(kho1.getkho().Size()) - 1);
+                break;
+            case 0:
+                return;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+                return;
+            }
+            clear_display();
+            kho1.show();
+            break;
+        }
+        break;
+    case 4:
+        while (true)
+        {
+            clear_display();
+            menu_HH_Search();
+            if (!readInt("Nhập lựa chọn tìm kiếm: ", subChoice))
+            {
+                stop_display();
+                continue;
+            }
+
+            switch (subChoice)
+            {
+            case 1:
+            {
+                clear_display();
+                string mahang;
+                cout << "Nhập mã hàng cần tìm: ";
+                getline(cin, mahang);
+
+                int index = kho1.searchByMaHang(mahang);
+                if (index >= 0)
+                {
+                    kho1.getkho()[index]->show();
+                }
+                break;
+            }
+            case 2:
+            {
+                clear_display();
+                string tenhang;
+                cout << "Nhập từ khóa cần tìm: ";
+                getline(cin, tenhang);
+                kho1.searchByTenHang(tenhang);
+                break;
+            }
+            case 3:
+            {
+                clear_display();
+                string loaihang;
+                cout << "Nhập từ khóa cần tìm: ";
+                getline(cin, loaihang);
+                kho1.searchByLoaiHang(loaihang);
+                break;
+            }
+            case 4:
+            {
+                clear_display();
+                string donvitinh;
+                cout << "Nhập từ khóa cần tìm: ";
+                getline(cin, donvitinh);
+                kho1.searchByDonViTinh(donvitinh);
+                break;
+            }
+            case 0:
+                return;
+
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+                return;
+            }
+            break;
+        }
+        break;
+    case 5:
+    {
+        clear_display();
+        string mahang;
+        cout << "Nhập mã hàng cần xóa: ";
+        getline(cin, mahang);
+        kho1.deleteByMaHang(mahang);
+        break;
+    }
+    case 6:
+        clear_display();
+        kho1.thanhtien();
+        break;
+    case 7:
+        clear_display();
+        luufile(kho1, "Data\\kho.txt");
+        kho1.save_kho = 1;
+        break;
+    case 0:
+        return;
+
+    default:
+        clear_display();
+        cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+        break;
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Header\Kho.h =====
+#pragma once
+#include "Hanghoa.h"
+#include "MyVector.h"
+#include <memory>
+#include <string>
+
+class Kho {
+private:
+    int soluonghang;
+    MyVector<std::unique_ptr<Hanghoa>> kho;
+public:
+    bool save_kho = 1;
+    bool sort_Ma = 0;
+    Kho();
+    ~Kho();
+
+    // GETTER
+    int& getsoluonghang()  ;
+    MyVector<std::unique_ptr<Hanghoa>>& getkho()  ;
+
+    // SETTER
+    void setsoluonghang(const int&);
+
+    // Tinh thanh tien
+    void thanhtien();
+    long long tongtien() const;
+    // canh bao 
+    void canhbao_sl();
+
+    friend void docfile(Kho& k, const std::string& filename);
+    friend void luufile(Kho& k, const std::string& filename);
+    void show() const;
+    // Them
+    void add(const std::string&);
+    bool check_ma(const std::string);
+    bool check_ten(const std::string);
+    // update
+    void update();
+
+    // sort
+    void sortByMaHang(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByTenHang(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByLoaiHang(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByDonViTinh(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortBySoLuong(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    void sortByDonGia(MyVector<std::unique_ptr<Hanghoa>>& kho, int low, int high);
+    // search
+    int  searchByMaHang(const std::string& ma) const;
+    void searchByTenHang(const std::string& ten) const;
+    void searchByLoaiHang(const std::string& loai) const;
+    void searchByDonViTinh(const std::string& donvitinh) const;
+    // delete
+    void deleteByMaHang(const std::string& mahang);
+};
+
+===== C:\Users\LEGION\PBL2\Header\menu.h =====
+#pragma once
+#include <iostream>
+#include <cstdlib>
+#include <sstream>
+#include <string>
+
+using namespace std;
+
+inline void menu()
+{
+    cout << "\n==============================================" << endl;
+    cout << "          HỆ THỐNG QUẢN LÝ KHO HÀNG           " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Hàng hóa trong kho" << endl;
+    cout << " 2. Nhà cung cấp" << endl;
+    cout << " 3. Chi tiết phiếu nhập" << endl;
+    cout << " 4. Danh sách phiếu nhập" << endl;
+    cout << " 5. Báo cáo và thống kê" << endl;
+    cout << " 0. Thoát chương trình                        " << endl;
+    cout << "==============================================" << endl;
+}
+
+inline void menu_HH()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           QUẢN LÝ HÀNG HÓA TRONG KHO         " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Xuất danh sách hàng hóa" << endl;
+    cout << " 2. Cập nhật thông tin" << endl;
+    cout << " 3. Sắp xếp" << endl;
+    cout << " 4. Tìm kiếm" << endl;
+    cout << " 5. Xóa" << endl;
+    cout << " 6. Tính thành tiền" << endl;
+    cout << " 7. Lưu vào file" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_HH_Sort()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           SẮP XẾP HÀNG HÓA TRONG KHO         " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Theo mã hàng" << endl;
+    cout << " 2. Theo tên hàng" << endl;
+    cout << " 3. Theo loại hàng" << endl;
+    cout << " 4. Theo đơn vị tính" << endl;
+    cout << " 5. Theo số lượng" << endl;
+    cout << " 6. Theo đơn giá" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_HH_Search()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           TÌM KIẾM HÀNG HÓA TRONG KHO        " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Theo mã hàng" << endl;
+    cout << " 2. Theo tên hàng" << endl;
+    cout << " 3. Theo loại hàng" << endl;
+    cout << " 4. Theo đơn vị tính" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+
+inline void menu_NCC()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           QUẢN LÝ NHÀ CUNG CẤP           " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Xuất danh sách nhà cung cấp" << endl;
+    cout << " 2. Thêm nhà cung cấp" << endl;
+    cout << " 3. Cập nhật thông tin" << endl;
+    cout << " 4. Sắp xếp" << endl;
+    cout << " 5. Tìm kiếm" << endl;
+    cout << " 6. Xóa" << endl;
+    cout << " 7. Lưu file(ncc.txt)"<< endl;
+    cout << " 0. Quay về menu chính" << endl;
+    cout << "==============================================" << endl;
+}
+
+inline void menu_NCC_Sort()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           Sắp xếp nhà cung cấp               " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Sắp xếp theo mã NCC" << endl;
+    cout << " 2. Sắp xếp theo tên NCC" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+
+inline void menu_NCC_Search()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           Tìm kiếm nhà cung cấp              " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Tìm kiếm theo mã NCC" << endl;
+    cout << " 2. Tìm kiếm theo tên NCC" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_PN()
+{
+    cout << "\n==============================================" << endl;
+    cout << "      QUẢN LÝ HÀNG HÓA TRONG PHIẾU NHẬP       " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Xuất hàng hóa của phiếu" << endl;
+    cout << " 2. Thêm hàng hóa" << endl;
+    cout << " 3. Cập nhật thông tin" << endl;
+    cout << " 4. Sắp xếp" << endl;
+    cout << " 5. Tìm kiếm" << endl;
+    cout << " 6. Xóa" << endl;
+    cout << " 7. Lưu vào file(pheunhap.txt)" << endl;
+    cout << " 0. Quay về menu chính" << endl;
+    cout << "==============================================" << endl;
+}
+
+inline void menu_add_PN()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           THÊM HÀNG HÓA VÀO PHIẾU NHẬP       " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Một hàng hóa" << endl;
+    cout << " 2. Nhiều hàng hóa" << endl;
+    cout << " 0. Quay về menu phiếu nhập" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_PN_Sort()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           SẮP XẾP HÀNG HÓA TRONG KHO         " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Theo mã hàng" << endl;
+    cout << " 2. Theo mã NCC" << endl;
+    cout << " 3. Theo số lượng" << endl;
+    cout << " 4. Theo đơn giá" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+
+inline void menu_DSPN()
+{
+    cout << "\n==============================================" << endl;
+    cout << "          QUẢN LÝ DANH SÁCH PHIẾU NHẬP          " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Xuất danh sách phiếu nhập" << endl;
+    cout << " 2. Thêm phiếu nhập" << endl;
+    cout << " 3. Cập nhật thông tin" << endl;
+    cout << " 4. Sắp xếp" << endl;
+    cout << " 5. Tìm kiếm" << endl;
+    cout << " 6. Xóa" << endl;
+    cout << " 7. Lưu vào file(dspn.txt)" << endl;
+    cout << " 0. Quay về menu chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_DSPN_Sort()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           SẮP XẾP DANH SÁCH PHIẾU NHẬP         " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Theo mã phiếu" << endl;
+    cout << " 2. Theo số lượng" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_TK()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           BÁO CÁO VÀ THỐNG KÊ         " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Thống kê nhập hàng" << endl;
+    cout << " 2. Thống kê tồn kho" << endl;
+    cout << " 3. Thống kê nhà cung cấp" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_TK_NH()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           THỐNG KÊ NHẬP HÀNG        " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Tổng chi phí nhập hàng" << endl;
+    cout << " 2. Phiếu nhập có giá trị cao nhất/ thấp nhất" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_TK_NH_COST()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           CHI PHÍ NHẬP HÀNG        " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Theo ngày" << endl;
+    cout << " 2. Trong tháng" << endl;
+    cout << " 3. Khoảng thòi gian" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_TK_Kho()
+{
+    cout << "\n==============================================" << endl;
+    cout << "           THỐNG KÊ TỒN KHO        " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1. Tổng giá trị hàng tồn kho" << endl;
+    cout << " 2. Cảnh báo mặt hàng sắp hết" << endl;
+    cout << " 3. Cảnh báo thực phẩm hết hạn sử dụng" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "==============================================" << endl;
+}
+inline void menu_TK_NCC()
+{
+    cout << "\n=====================================================" << endl;
+    cout << "           THỐNG KÊ NHÀ CUNG CẤP         " << endl;
+    cout << "======================================================" << endl;
+    cout << " 1. Tỷ lệ NCC và tổng giá trị giao dịch mỗi loại" << endl;
+    cout << " 2. Tổng giá trị giao dịch của các nhà cung cấp" << endl;
+    cout << " 3. Đối tác lớn nhất" << endl;
+    cout << " 0. Quay về màn hình chính" << endl;
+    cout << "======================================================" << endl;
+}
+inline void clear_display()
+{
+    system("cls");
+}
+
+inline void stop_display()
+{
+    system("pause");
+}
+inline bool readInt(const string &prompt, int &value)
+{
+    cout << prompt;
+
+    string line;
+    if (!getline(cin, line))
+    {
+        return false;
+    }
+
+    stringstream input(line);
+    char extra;
+
+    if (!(input >> value) || (input >> extra))
+    {
+        cout << "Lua chon khong hop le. Vui long nhap so.\n";
+        return false;
+    }
+
+    return true;
+}
+
+===== C:\Users\LEGION\PBL2\Header\MyVector.h =====
+#pragma once
+#include <stdexcept>
+#include <utility> // std::move
+
+template <typename T>
+class MyVector
+{
+private:
+    T *data;
+    int size;
+    int capacity;
+
+    void resize(int newCapacity)
+    {
+        T *newData = new T[newCapacity];
+        for (int i = 0; i < size; ++i)
+        {
+            newData[i] = std::move(data[i]); // Bắt buộc dùng std::move cho unique_ptr
+        }
+        delete[] data;
+        data = newData;
+        capacity = newCapacity;
+    }
+
+public:
+    // Constructor & Destructor
+    MyVector() : data(nullptr), size(0), capacity(0) {}
+
+    ~MyVector()
+    {
+        delete[] data;
+    }
+
+    // Copy Constructor & Copy Assignment (dùng cho Phieunhap, Chitietphieunhap)
+    MyVector(const MyVector &other) : size(other.size), capacity(other.capacity)
+    {
+        data = (capacity > 0) ? new T[capacity] : nullptr;
+        for (int i = 0; i < size; ++i)
+        {
+            data[i] = other.data[i];
+        }
+    }
+
+    MyVector &operator=(const MyVector &other)
+    {
+        if (this != &other)
+        {
+            delete[] data;
+            size = other.size;
+            capacity = other.capacity;
+            data = (capacity > 0) ? new T[capacity] : nullptr;
+            for (int i = 0; i < size; ++i)
+            {
+                data[i] = other.data[i];
+            }
+        }
+        return *this;
+    }
+
+    // Move Constructor & Move Assignment
+    MyVector(MyVector &&other) noexcept
+        : data(other.data), size(other.size), capacity(other.capacity)
+    {
+        other.data = nullptr;
+        other.size = 0;
+        other.capacity = 0;
+    }
+
+    MyVector &operator=(MyVector &&other) noexcept
+    {
+        if (this != &other)
+        {
+            delete[] data;
+            data = other.data;
+            size = other.size;
+            capacity = other.capacity;
+            other.data = nullptr;
+            other.size = 0;
+            other.capacity = 0;
+        }
+        return *this;
+    }
+
+    // Thêm phần tử (hỗ trợ cả sao chép lẫn std::move)
+    void push_back(const T &value)
+    {
+        if (size == capacity)
+        {
+            resize(capacity == 0 ? 4 : capacity * 2);
+        }
+        data[size++] = value;
+    }
+
+    void push_back(T &&value)
+    {
+        if (size == capacity)
+        {
+            resize(capacity == 0 ? 4 : capacity * 2);
+        }
+        data[size++] = std::move(value);
+    }
+
+    // Xóa phần tử tại vị trí con trỏ/iterator (tương thích với begin() + index và vòng lặp it)
+    T *erase(T *pos)
+    {
+        if (pos < data || pos >= data + size)
+            return end();
+        int index = static_cast<int>(pos - data);
+        for (int i = index; i < size - 1; ++i)
+        {
+            data[i] = std::move(data[i + 1]);
+        }
+        --size;
+        return data + index;
+    }
+
+    void clear()
+    {
+        delete[] data;
+        data = nullptr;
+        size = 0;
+        capacity = 0;
+    }
+
+    int Size() const { return size; }
+    bool empty() const { return size == 0; }
+
+    // Truy cập chỉ số
+    T &operator[](int index)
+    {
+        if (index < 0 || index >= size)
+            throw std::out_of_range("Index out of range");
+        return data[index];
+    }
+
+    const T &operator[](int index) const
+    {
+        if (index < 0 || index >= size)
+            throw std::out_of_range("Index out of range");
+        return data[index];
+    }
+
+    // Con trỏ đầu/cuối đóng vai trò Iterator (hỗ trợ range-based for và erase)
+    T *begin() { return data; }
+    T *end() { return data + size; }
+    const T *begin() const { return data; }
+    const T *end() const { return data + size; }
+};
+
+===== C:\Users\LEGION\PBL2\Header\Ncc.h =====
+#pragma once
+#include<iostream>
+#include <string>
+
+class Ncc
+{
+protected:
+    std::string loaincc;
+    std::string mancc;
+    std::string tenncc;
+    std::string sdtncc;
+    std::string diachincc;
+    std::string masothue;
+
+public:
+    Ncc();
+    virtual ~Ncc();
+    Ncc(const std::string &ma, const std::string &ten, const std::string &sdt, const std::string &dc);
+
+    // GETTER
+    std::string getloai() const;
+    std::string getmancc() const;
+    std::string gettenncc() const;
+    std::string getsdtncc() const;
+    std::string getdiachincc() const;
+    std::string getmasothue() const;
+
+    // SETTER
+    void setloaincc(const std::string &loai);
+    void setmancc(const std::string &ma);
+    void settenncc(const std::string &ten);
+    void setsdtncc(const std::string &sdt);
+    void setdiachincc(const std::string &dc);
+    void setmasothue(const std::string &mst);
+
+    virtual void show() const = 0;
+
+    virtual void nhap_thong_tin();
+    virtual void nhap();
+};
+
+===== C:\Users\LEGION\PBL2\Header\NccQuocTe.h =====
+#pragma once
+#include "Ncc.h"
+#include <string>
+
+class NccQuocTe : public Ncc
+{
+private:
+    std::string quocgia;
+
+public:
+    NccQuocTe();
+    NccQuocTe(const std::string &ma, const std::string &ten, const std::string &sdt, const std::string &dc, const std::string &mst, const std::string &qg);
+    void show() const override;
+    std::string getmasothue() const;
+    std::string getquocgia() const;
+    void nhap_thong_tin() override;
+};
+
+===== C:\Users\LEGION\PBL2\Header\NccTrongNuoc.h =====
+#pragma once
+#include "Ncc.h"
+#include <string>
+
+class NccTrongNuoc : public Ncc
+{
+    std::string tinhthanh;
+
+public:
+    NccTrongNuoc();
+    NccTrongNuoc(const std::string &ma, const std::string &ten, const std::string &sdt, const std::string &dc, const std::string &mst);
+    void show() const override;
+    std::string getmasothue() const;
+    std::string gettinhthanh() const;
+    void nhap_thong_tin() override;
+};
+
+
+===== C:\Users\LEGION\PBL2\Header\NCC_func.h =====
+#pragma once
+
+#include <iostream>
+#include <string>
+#include "qlncc.h"
+#include "menu.h"
+#include "transfer.h"
+
+inline void NCC_function(qlncc &ql, int choice)
+{
+    int subChoice = -1;
+
+    switch (choice)
+    {
+    case 1:
+        ql.show();
+        break;
+
+    case 2:
+    {
+        clear_display();
+        string ma;
+        cout << "Nhập mã nhà cung cấp mới: ";
+        getline(cin, ma);
+        while(true)
+        {
+            ma = toUpperString(ma);
+            if(ql.get_index_mancc(ma) == -1) break;
+            cout << "Mã nhà cung cấp đã tồn tại" << endl;
+            cout << "Nhập lại mã nhà cung cấp mới: ";
+            getline(cin,ma);
+        }
+        ql.add(ma);
+        break;
+    }
+
+    case 3:
+        clear_display();
+        ql.update();
+        break;
+
+    case 4:
+        clear_display();
+        while (true)
+        {
+            menu_NCC_Sort();
+            if (!readInt("Nhập lựa chọn sắp xếp: ", subChoice))
+            {
+                stop_display();
+                continue;
+            }
+
+            switch (subChoice)
+            {
+            case 1:
+                ql.sortByMaNCC(ql.getql_ncc(), 0, static_cast<int>(ql.getql_ncc().Size()) - 1);
+                break;
+            case 2:
+                ql.sortByTenNCC(ql.getql_ncc(), 0, static_cast<int>(ql.getql_ncc().Size()) - 1);
+                break;
+            case 3:
+                ql.sortByLoaiNCC(ql.getql_ncc(),0 ,static_cast<int>(ql.getql_ncc().Size()) -1);
+                break;
+            case 0:
+                return;
+            default:
+                cout << "[lỗi] Lựa chọn không hợp lệ.\n";
+                return;
+            }
+            ql.show();
+            break;
+        }
+        break;
+
+    case 5:
+        clear_display();
+        while (true)
+        {
+            menu_NCC_Search();
+            if (!readInt("Nhập lựa chọn tìm kiếm: ", subChoice))
+            {
+                stop_display();
+                continue;
+            }
+
+            switch (subChoice)
+            {
+            case 1:
+            {
+                clear_display();
+                string ma;
+                cout << "Nhập từ khóa có trong mã nhà cung cấp cần tìm: ";
+                getline(cin, ma);
+                ql.searchByMaNCC(ma);
+                break;
+            }
+            case 2:
+            {
+                clear_display();
+                string ten;
+                cout << "Nhập từ khóa có trong tên nhà cung cấp cần tìm: ";
+                getline(cin, ten);
+                ql.searchByTenNCC(ten);
+                break;
+            }
+            case 3:
+            {
+                clear_display();
+                string loai;
+                cout << "Nhập từ khóa của loại nhà cung cấp cần tìm: ";
+                getline(cin, loai);
+                ql.searchByLoaiNCC(loai);
+                break;
+            }
+            case 0:
+                return;
+            default:
+                cout << "[Lỗi]Lựa chọn tìm kiếm không hợp lệ.\n";
+                return;
+            }
+            ql.show();
+            break;
+        }
+        break;
+
+    case 6:
+    {
+        clear_display();
+        string ma;
+        cout << "Nhập mã nhà cung cấp cần xóa: ";
+        getline(cin, ma);
+        ql.deleteByMaNCC(ma);
+        break;
+    }
+
+    case 7:
+        luufile(ql, "Data\\ncc.txt");
+        break;
+    case 0:
+    {
+        char luu;
+        cout << "Ban co muon luu nhung thay doi vao file truoc khi thoat? (Y/N): ";
+        cin >> luu;
+        cin.ignore();
+        if (toupper(luu) == 'Y')
+        {
+            luufile(ql, "Data\\ncc.txt");
+        }
+        return;
+    }
+    default:
+        cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+        break;
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Header\Phieunhap.h =====
+#pragma once
+#include "Chitietphieunhap.h"
+#include "Date.h"
+#include "Kho.h"
+#include "qlncc.h"
+#include <string>
+#include "MyVector.h"
+class Dsphieunhap;
+class Phieunhap
+{
+private:
+    std::string maphieu;
+    Date ngaynhap;
+    long long soluonghh;
+    MyVector<Chitietphieunhap> PN;
+
+public:
+    bool save_PN = 1;
+    Phieunhap();
+    ~Phieunhap();
+    Phieunhap(const std::string &maphieu, const Date &ngaynhap, int soluong = 0);
+
+    std::string getmaphieu() const;
+    Date getngay() const;
+    int getsoluong() const;
+    MyVector<Chitietphieunhap> &getPN();
+
+    void setmaphieu(const std::string &maphieu);
+    void setngay(const Date &ngaynhap);
+    void setsoluong(int soluong);
+    void setPN(const MyVector<Chitietphieunhap> &PN);
+
+    friend void docfile(Phieunhap &pn, const std::string &filename);
+    friend void luufile(Phieunhap &pn, const std::string &filename);
+
+
+    // cost
+    friend long long cost_PN(Phieunhap &pn);
+    
+
+    void show() const;
+
+    // them
+    int check_mahang_ncc(const std::string, const std::string);
+    bool add_1hh(Kho &, qlncc &, Dsphieunhap *);
+    void add_nhh(const int &, Kho &, qlncc &, Dsphieunhap *);
+    // //sort
+    void sortByMaHang(MyVector<Chitietphieunhap> &pn, int low, int high);
+    void sortByMaNCC(MyVector<Chitietphieunhap> &PN, int low, int high);
+    void sortBySoLuong(MyVector<Chitietphieunhap> &PN, int low, int high);
+    void sortByDonGia(MyVector<Chitietphieunhap> &PN, int low, int high);
+    // search
+    void searchByMaHang(const std::string &ma) const;
+    void searchByTenHang(const std::string &ten) const;
+    // update
+    void update(Kho &kho, qlncc& ql);
+    // xoa
+    void deleteByMaHang(const std::string &mahang, Kho& kho, Dsphieunhap& ds);
+};
+
+===== C:\Users\LEGION\PBL2\Header\PN.h =====
+#pragma once
+#include <iostream>
+#include "Phieunhap.h"
+#include "Dsphieunhap.h"
+#include "menu.h"
+
+using namespace std;
+
+inline void PN_function(Phieunhap &pn, Kho &kho, qlncc &ncc, Dsphieunhap *ds, int choice3)
+{
+    int subchoice = -1;
+    switch (choice3)
+    {
+    case 1:
+        clear_display();
+        pn.show();
+        cout << "Tổng tiền của phiếu: " << cost_PN(pn) << "VND" << endl;
+        break;
+    case 2:
+        while (true)
+        {
+            clear_display();
+            menu_add_PN();
+            if (!readInt("Nhập lựa chọn thêm hàng hóa vào phiếu: ", subchoice))
+            {
+                stop_display();
+                continue;
+            }
+            switch (subchoice)
+            {
+            case 0:
+                return;
+            case 1:
+                pn.add_1hh(kho, ncc, ds);
+                break;
+            case 2:
+                while (true)
+                {
+                    int sl_hh;
+                    if (!readInt("Nhập số lượng hàng hóa: ", sl_hh))
+                    {
+                        stop_display();
+                        continue;
+                    }
+                    pn.add_nhh(sl_hh, kho, ncc, ds);
+                    break;
+                }
+                break;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+                return;
+            }
+            break;
+        }
+        break;
+    case 3:
+        clear_display();
+        pn.update(kho, ncc);
+        break;
+    case 4:
+        while (true)
+        {
+            int sort_subchoice = -1;
+            clear_display();
+            menu_PN_Sort();
+            if (!readInt("Nhập lựa chọn sắp xếp: ", sort_subchoice))
+            {
+                stop_display();
+                continue;
+            }
+            int n = static_cast<int>(pn.getPN().Size()) - 1;
+            switch (sort_subchoice)
+            {
+            case 0:
+                return;
+            case 1:
+                pn.sortByMaHang(pn.getPN(), 0, n);
+                break;
+            case 2:
+                pn.sortByMaNCC(pn.getPN(), 0, n);
+                break;
+            case 3:
+                pn.sortBySoLuong(pn.getPN(), 0, n);
+                break;
+            case 4:
+                pn.sortByDonGia(pn.getPN(), 0, n);
+                break;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+                return;
+            }
+            clear_display();
+            cout << "[OK] Sắp xếp danh sách thành công!\n\n";
+            pn.show();
+            break;
+        }
+        break;
+    case 5:
+    {
+        string ma;
+        clear_display();
+        cout << "Nhập mã hàng cần tìm trong phiếu: ";
+        cin.ignore();
+        getline(cin, ma);
+        pn.searchByMaHang(ma);
+        break;
+    }
+    case 6:
+    {
+        string ma;
+        cout << "Nhap ma hang can xoa khoi phieu: ";
+        getline(cin, ma);
+        pn.deleteByMaHang(ma, kho, *ds);
+        break;
+    }
+    case 7: // Thay số 7 bằng đúng số case "Lưu file" trong menu của bạn
+    {
+        // Đồng bộ dữ liệu vào ds
+        int idx = ds->get_index_maphieu(pn.getmaphieu());
+        if (idx != -1)
+        {
+            ds->getdsPN()[idx] = pn;
+        }
+
+        // Dùng con trỏ *ds để gọi hàm lưu toàn bộ
+        luuphieunhap(*ds, "Data\\phieunhap.txt");
+        pn.save_PN = 1;
+        break;
+    }
+    case 0:
+    {
+        char luu;
+        cout << "Ban co muon luu nhung thay doi vao file truoc khi thoat? (Y/N): ";
+        cin >> luu;
+        cin.ignore();
+        if (toupper(luu) == 'Y')
+        {
+            luufile(pn, "Data\\phieunhap.txt");
+        }
+        return;
+    }
+    default:
+    {
+        clear_display();
+        cout << "[Lỗi] Lựa chọn không hợp lệ.\n";
+        break;
+    }
+    }
+}
+
+
+===== C:\Users\LEGION\PBL2\Header\qlncc.h =====
+#pragma once
+#include "Ncc.h"
+#include "MyVector.h"
+#include <memory>
+#include <string>
+
+class qlncc
+{
+    int soluong_ncc;
+    MyVector<std::unique_ptr<Ncc>> ql_ncc;
+public:
+    bool sort_ma = 0;
+    bool save_Ncc = 1;
+    qlncc();
+    ~qlncc();
+
+    friend void docfile(qlncc &ql, const std::string &filename);
+    friend void luufile(qlncc &ql, const std::string &filename);
+    void show() const;
+
+    // Getter
+    int& getsoluongncc();
+    MyVector<std::unique_ptr<Ncc>>& getql_ncc();
+
+    // Setter
+    void setsoluongncc(const int& sl);
+
+    int get_index_mancc(const std::string& ma) const ;
+    // Them
+    void add(const std::string&);
+
+    // Update
+    void update();
+
+    // sort
+    void sortByMaNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
+    void sortByTenNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
+    void sortByLoaiNCC(MyVector<std::unique_ptr<Ncc>> &list_ncc, int low, int high);
+    // search
+    void searchByMaNCC(const std::string &ma) const;
+    void searchByTenNCC(const std::string &ten) const;
+    void searchByLoaiNCC(const std::string &loai) const;
+    // delete
+    void deleteByMaNCC(const std::string &ma);
+
+
+  
+};
+
+===== C:\Users\LEGION\PBL2\Header\ThucPham.h =====
+#pragma once
+#include "Hanghoa.h"
+#include <string>
+
+class ThucPham : public Hanghoa {
+private:
+    std::string ngayhethan;
+
+public:
+    ThucPham();
+    ThucPham(const std::string& ma, const std::string& ten, 
+             const std::string& loai, const std::string& dvt, 
+             int sl, int gia, const std::string& hsd);
+    
+    
+    
+    std::string getthuoctinh() const override;
+    void setthuoctinh(const std::string&) override;
+    void show() override;
+    void nhap_thong_tin() override;
+};
+
+===== C:\Users\LEGION\PBL2\Header\TK.h =====
+#pragma once
+#include <iostream>
+#include "Dsphieunhap.h"
+#include "Kho.h"
+#include "qlncc.h"
+#include "menu.h"
+
+using namespace std;
+inline void TK_function(Dsphieunhap &ds, Kho &k, qlncc &n, int &choice5)
+{
+    switch (choice5)
+    {
+    case 0:
+        return;
+    case 1:
+    {
+        int subchoice = -1;
+        while (subchoice != 0)
+        {
+            clear_display();
+            menu_TK_NH();
+            if (!readInt("Nhập lựa chọn: ", subchoice))
+            {
+                stop_display();
+                continue;
+            }
+            switch (subchoice)
+            {
+            case 0:
+                break;
+            case 1:
+                ds.tk_ChiPhiNhap();
+                break;
+            case 2:
+                clear_display();
+                ds.tk_PhieuNhapMinMax();
+                stop_display();
+                break;
+            case 3:
+                ds.tk_TanSuatVaGiaTB();
+                stop_display();
+                break;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ" << endl;
+                stop_display();
+                break;
+            }
+        }
+        break;
+    }
+
+    case 2:
+    {
+        int subchoice = -1;
+        while (subchoice != 0)
+        {
+            clear_display();
+            menu_TK_Kho();
+            if (!readInt("Nhập lựa chọn: ", subchoice))
+            {
+                stop_display();
+                continue;
+            }
+            switch (subchoice)
+            {
+            case 0:
+                break;
+            case 1:
+                cout << "Tổng số tiền các mặt hàng trong kho: " << k.tongtien() << "VND" << endl;
+                system("pause");
+                break;
+            case 2:
+                k.canhbao_sl();
+                system("pause");
+                break;
+            case 3:
+                clear_display();
+                ds.canhbao_hsd(k);
+                stop_display();
+                break;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ" << endl;
+                system("pause");
+                break;
+            }
+        }
+        break;
+    }
+
+    case 3:
+    {
+        int subchoice = -1;
+        while (subchoice != 0)
+        {
+            clear_display();
+            menu_TK_NCC();
+            if (!readInt("Nhập lựa chọn: ", subchoice))
+            {
+                stop_display();
+                continue;
+            }
+            switch (subchoice)
+            {
+            case 0:
+                break;
+            case 1:
+                clear_display();
+                ds.Tyle_Ncc(n);
+                stop_display();
+                break;
+            case 2:
+            {
+                string ma;
+                cout << "Nhập mã nhà cung cấp: ";
+                getline(cin, ma);
+                if (n.get_index_mancc(ma) == -1)
+                {
+                    cout << "[Lỗi] Mã nhà cung cấp không tồn tại" << endl;
+                    stop_display();
+                    break;
+                }
+                cout << "Tổng giá trị nhà cung cấp " << ma << " giao dịch: " << ds.tong_gtri_ncc(ma) << "VND" << endl;
+                stop_display();
+                break;
+            }
+            case 3:
+                clear_display();
+                ds.ncc_biggest(n);
+                stop_display();
+                break;
+            default:
+                cout << "[Lỗi] Lựa chọn không hợp lệ" << endl;
+                system("pause");
+                break;
+            }
+        }
+        break;
+    }
+
+    default:
+        cout << "[Lỗi] Lựa chọn không hợp lệ" << endl;
+        break;
+    }
+}
+
+===== C:\Users\LEGION\PBL2\Header\transfer.h =====
+#pragma once
+#include <iostream>
+#include "Date.h"
+#include <sstream>
+#include <string>
+#include <cctype>
+
+using namespace std;
+
+inline long long stringToLL(const string &str)
+{
+    if (str.empty())
+    {
+        throw invalid_argument("Chuỗi rỗng");
+    }
+    return stoll(str);
+}
+
+inline int stringToINT(const string &str)
+{
+    if (str.empty())
+    {
+        throw invalid_argument("Chuỗi rỗng");
+    }
+    return stoi(str);
+}
+
+inline string toUpperString(string str)
+{
+    for (int i = 0; i < int(str.length()); i++)
+    {
+        str[i] = toupper(static_cast<unsigned char>(str[i]));
+    }
+    return str;
+}
+
+inline string toLowerString(string str)
+{
+    for (int i = 0; i < int(str.length()); i++)
+    {
+        str[i] = tolower(static_cast<unsigned char>(str[i]));
+    }
+    return str;
+}
+
+===== C:\Users\LEGION\PBL2\Header\VatTu.h =====
+#pragma once
+#include "Hanghoa.h"
+#include <string>
+
+class VatTu : public Hanghoa {
+private:
+    std::string chatlieu;
+
+public:
+    VatTu();
+    VatTu(const std::string& ma, const std::string& ten, 
+          const std::string& loai, const std::string& dvt, 
+          int sl, int gia, const std::string& cl);
+
+    std::string getthuoctinh() const override;
+    void setthuoctinh(const std::string&) override;
+    void show() override;
+    void nhap_thong_tin() override;
+};
+
+===== C:\Users\LEGION\PBL2\main.cpp =====
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+#include <iostream>
+#include <string>
+#include "./Header/Kho.h"
+#include "./Header/Dsphieunhap.h"
+#include "./Header/qlncc.h"
+#include "./Header/menu.h"
+#include "./Header/HH.h"
+#include "./Header/NCC_func.h"
+#include "./Header/PN.h"
+#include "./Header/dsPN.h"
+#include "./Header/TK.h"
+
+using namespace std;
+
+int main()
+{
+#ifdef _WIN32
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+#endif
+
+    qlncc n1;
+    Kho kho1;
+    Phieunhap pn1;
+    Dsphieunhap ds1;
+
+    docfile(n1, "Data\\ncc.txt");
+    docfile(kho1, "Data\\kho.txt");
+    docfile(ds1, "Data\\dspn.txt");
+    for (int i = 0; i < ds1.getsoluongphieu(); i++)
+    {
+        docfile(ds1.getdsPN()[i], "Data\\phieunhap.txt");
+    }
+
+    int choice = -1;
+
+    while (true)
+    {
+        clear_display();
+        menu();
+
+        if (!readInt("Nhập lựa chọn của bạn: ", choice))
+        {
+            stop_display();
+            continue;
+        }
+
+        if (choice == 0)
+        {
+            cout << "Cảm ơn vì đã dùng phần mềm. Tạm biệt!\n";
+            break;
+        }
+
+        switch (choice)
+        {
+        case 1:
+        {
+            int choice1 = -1;
+            while (choice1 != 0)
+            {
+                clear_display();
+                menu_HH();
+
+                if (!readInt("Nhập lựa chọn hàng hóa: ", choice1))
+                {
+                    stop_display();
+                    continue;
+                }
+
+                if (choice1 == 0)
+                {
+                    if (kho1.save_kho == 0)
+                    {
+                        cout << "[!] File chưa được lưu." << endl
+                             << "Lưu file và thoát(Y/y) - Không lưu (Phím bất kỳ): ";
+                        string yes;
+                        getline(cin, yes);
+                        if (yes == "Y" || yes == "y")
+                        {
+                            luufile(kho1, "Data\\kho.txt");
+                            kho1.save_kho = 1;
+                        }
+                    }
+                    break;
+                }
+
+                HH_function(kho1, choice1);
+                stop_display();
+            }
+            break;
+        }
+
+        case 2:
+        {
+            int choice2 = -1;
+            while (choice2 != 0)
+            {
+                clear_display();
+                menu_NCC();
+
+                if (!readInt("Nhap lua chon nha cung cap: ", choice2))
+                {
+                    stop_display();
+                    continue;
+                }
+                if (choice2 == 0)
+                {
+                    if (n1.save_Ncc == 0)
+                    {
+                        cout << "[!] File chưa được lưu." << endl
+                             << "Lưu file và thoát(Y/y) - Không lưu (Phím bất kỳ): ";
+                        string yes;
+                        getline(cin, yes);
+                        if (yes == "Y" || yes == "y")
+                        {
+                            luufile(n1, "Data\\ncc.txt");
+                            n1.save_Ncc = 1;
+                        }
+                    }
+                    break;
+                }
+                NCC_function(n1, choice2);
+                if (choice2 == 0)
+                {
+                    break;
+                }
+                stop_display();
+            }
+            break;
+        }
+        case 3:
+        {
+            string maphieu;
+            while (true)
+            {
+                cout << "Nhập mã phiếu thao tác: ";
+                getline(cin, maphieu);
+                int index = ds1.get_index_maphieu(maphieu);
+                if (index != -1)
+                {
+                    pn1 = ds1.getdsPN()[index];
+                    break;
+                }
+                cout << "[Lỗi] Mã phiếu không tồn tại" << endl;
+            }
+            int choice3 = -1;
+            while (choice3 != 0)
+            {
+                clear_display();
+                menu_PN();
+
+                if (!readInt("Nhập lựa chọn hàng hóa: ", choice3))
+                {
+                    stop_display();
+                    continue;
+                }
+
+                if (choice3 == 0)
+                {
+                    if (pn1.save_PN == 0)
+                    {
+                        cout << "[!] File chưa được lưu." << endl
+                             << "Lưu file và thoát(Y/y) - Không lưu (Phím bất kỳ): ";
+                        string yes;
+                        getline(cin, yes);
+                        if (yes == "Y" || yes == "y")
+                        {
+                            int idx = ds1.get_index_maphieu(pn1.getmaphieu());
+                            if (idx != -1)
+                            {
+                                ds1.getdsPN()[idx] = pn1;
+                            }
+                            luuphieunhap(ds1, "Data\\phieunhap.txt");
+                            pn1.save_PN = 1;
+                        }
+                    }
+                    break;
+                }
+
+                PN_function(pn1, kho1, n1, &ds1, choice3);
+                stop_display();
+            }
+            break;
+        }
+
+        case 4:
+        {
+            int choice4 = -1;
+            while (choice4 != 0)
+            {
+                clear_display();
+                menu_DSPN();
+
+                if (!readInt("Nhập lựa chọn hàng hóa: ", choice4))
+                {
+                    stop_display();
+                    continue;
+                }
+
+                if (choice4 == 0)
+                {
+                    if (ds1.save_dsPN == 0)
+                    {
+                        cout << "[!] File chưa được lưu." << endl
+                             << "Lưu file và thoát(Y/y) - Không lưu (Phím bất kỳ): ";
+                        string yes;
+                        getline(cin, yes);
+                        if (yes == "Y" || yes == "y")
+                        {
+                            luufile(ds1, "Data\\dspn.txt");
+                            ds1.save_dsPN = 1;
+                        }
+                    }
+                    break;
+                }
+
+                DsPN_function(ds1, kho1, n1, choice4);
+                stop_display();
+            }
+            break;
+        }
+        case 5:
+        {
+            int choice5 = -1;
+            while (choice5 != 0)
+            {
+                clear_display();
+                menu_TK();
+
+                if (!readInt("Nhập lựa chọn hàng hóa: ", choice5))
+                {
+                    stop_display();
+                    continue;
+                }
+                TK_function(ds1, kho1, n1, choice5);
+                stop_display();
+            }
+            break;
+        }
+        default:
+            cout << "Lua chon khong hop le. Vui long chon tu 0 den 5.\n";
+            stop_display();
+            break;
+        }
+    }
+    return 0;
+}
+
+===== C:\Users\LEGION\PBL2\Makefile =====
+TARGET = final.exe
+
+CXX = g++
+CXXFLAGS = -Wall -std=c++17
+INCLUDES = -IHeader
+LDFLAGS = -static
+
+SOURCES = \
+    main.cpp \
+    CPP/Hanghoa.cpp \
+    CPP/ThucPham.cpp \
+    CPP/VatTu.cpp \
+    CPP/Ncc.cpp \
+    CPP/NccTrongNuoc.cpp \
+    CPP/NccQuocTe.cpp \
+    CPP/qlncc.cpp \
+    CPP/Chitietphieunhap.cpp \
+    CPP/Phieunhap.cpp \
+    CPP/Dsphieunhap.cpp \
+    CPP/Kho.cpp \
+    CPP/Date.cpp \
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCES)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(SOURCES) -o $@ $(LDFLAGS)
+
+run: $(TARGET)
+	.\$(TARGET)
+
+gui:
+	if not exist build mkdir build
+	qmake PBL2.pro -o build\Makefile
+	mingw32-make -C build
+
+run-gui: gui
+	build\PBL2-GUI.exe
+
+clean:
+	del $(TARGET)
+
+===== C:\Users\LEGION\PBL2\menu_tree.txt =====
+HỆ THỐNG QUẢN LÝ KHO HÀNG [menu()]
+├── 1. Hàng hóa trong kho [menu_HH()]
+│   ├── 1. Xuất danh sách hàng hóa (Tất cả / Thực phẩm / Vật tư)
+│   ├── 2. Thêm vào kho
+│   ├── 3. Cập nhật thông tin
+│   ├── 4. Sắp xếp [menu_HH_Sort()]
+│   │   ├── 1. Theo mã hàng
+│   │   ├── 2. Theo tên hàng
+│   │   ├── 3. Theo loại hàng
+│   │   ├── 4. Theo đơn vị tính
+│   │   ├── 5. Theo số lượng
+│   │   ├── 6. Theo đơn giá
+│   │   └── 0. Quay lại menu Hàng hóa
+│   ├── 5. Tìm kiếm [menu_HH_Search()]
+│   │   ├── 1. Theo mã hàng
+│   │   ├── 2. Theo tên hàng
+│   │   ├── 3. Theo loại hàng
+│   │   ├── 4. Theo đơn vị tính
+│   │   └── 0. Quay lại menu Hàng hóa
+│   ├── 6. Xóa
+│   ├── 7. Tính thành tiền
+│   ├── 8. Lưu vào file
+│   └── 0. Quay về menu chính
+│
+├── 2. Nhà cung cấp [menu_NCC()]
+│   ├── 1. Xuất danh sách nhà cung cấp (Tất cả / Trong nước / Quốc tế)
+│   ├── 2. Thêm nhà cung cấp
+│   ├── 3. Cập nhật thông tin
+│   ├── 4. Sắp xếp [menu_NCC_Sort()]
+│   │   ├── 1. Sắp xếp theo mã NCC
+│   │   ├── 2. Sắp xếp theo tên NCC
+│   │   └── 0. Quay lại menu Nhà cung cấp
+│   ├── 5. Tìm kiếm [menu_NCC_Search()]
+│   │   ├── 1. Tìm kiếm theo mã NCC
+│   │   ├── 2. Tìm kiếm theo tên NCC
+│   │   └── 0. Quay lại menu Nhà cung cấp
+│   ├── 6. Xóa
+│   ├── 7. Lưu vào file (Bổ sung thêm để đồng bộ)
+│   └── 0. Quay về menu chính
+│
+├── 3. Chi tiết phiếu nhập [menu_PN()]
+│   ├── 1. Xuất hàng hóa của phiếu
+│   ├── 2. Thêm hàng hóa [menu_add_PN()]
+│   │   ├── 1. Một hàng hóa
+│   │   ├── 2. Nhiều hàng hóa
+│   │   └── 0. Quay lại menu Chi tiết phiếu nhập
+│   ├── 3. Cập nhật thông tin
+│   ├── 4. Sắp xếp [menu_PN_Sort()]
+│   │   ├── 1. Theo mã hàng
+│   │   ├── 2. Theo mã NCC
+│   │   ├── 3. Theo số lượng
+│   │   ├── 4. Theo đơn giá
+│   │   └── 0. Quay lại menu Chi tiết phiếu nhập
+│   ├── 5. Tìm kiếm (Theo mã hàng / Theo mã NCC)
+│   ├── 6. Xóa
+│   ├── 7. Lưu vào file (phieunhap.txt)
+│   └── 0. Quay về menu chính
+│
+├── 4. Danh sách phiếu nhập [menu_DSPN()]
+│   ├── 1. Xuất danh sách phiếu nhập
+│   ├── 2. Thêm phiếu nhập
+│   ├── 3. Cập nhật thông tin
+│   ├── 4. Sắp xếp [menu_DSPN_Sort()]
+│   │   ├── 1. Theo mã phiếu
+│   │   ├── 2. Theo số lượng
+│   │   ├── 3. Theo ngày lập phiếu (Gợi ý mở rộng)
+│   │   └── 0. Quay lại menu Danh sách phiếu nhập
+│   ├── 5. Tìm kiếm (Theo mã phiếu / Theo ngày nhập)
+│   ├── 6. Xóa
+│   ├── 7. Lưu vào file (dspn.txt)
+│   └── 0. Quay về menu chính
+│
+├── 5. Báo cáo và thống kê [menu_TK()]
+│   ├── 1. Thống kê nhập hàng [menu_TK_NH()]
+│   │   ├── 1. Tổng chi phí nhập hàng [menu_TK_NH_COST()]
+│   │   │   ├── 1. Theo ngày
+│   │   │   ├── 2. Trong tháng
+│   │   │   ├── 3. Khoảng thời gian (Từ ngày A đến ngày B)
+│   │   │   └── 0. Quay lại Thống kê nhập hàng
+│   │   ├── 2. Phiếu nhập có giá trị cao nhất / thấp nhất
+│   │   ├── 3. Tần suất nhập & giá nhập trung bình từng mặt hàng (Gợi ý mở rộng)
+│   │   └── 0. Quay lại menu Thống kê
+│   ├── 2. Thống kê tồn kho [menu_TK_Kho()]
+│   │   ├── 1. Tổng giá trị hàng tồn kho (Phân tách Thực phẩm vs Vật tư)
+│   │   ├── 2. Cảnh báo mặt hàng sắp hết (Dưới ngưỡng tồn kho)
+│   │   ├── 3. Cảnh báo thực phẩm hết hạn / sắp hết hạn sử dụng
+│   │   ├── 4. Top mặt hàng tồn kho nhiều nhất / ít nhất (Gợi ý mở rộng)
+│   │   └── 0. Quay lại menu Thống kê
+│   ├── 3. Thống kê nhà cung cấp [menu_TK_NCC()]
+│   │   ├── 1. Tỷ lệ nhà cung cấp trong nước và quốc tế
+│   │   ├── 2. Tổng giá trị giao dịch theo NCC (Kèm đối tác lớn nhất)
+│   │   └── 0. Quay lại menu Thống kê
+│   └── 0. Quay về menu chính
+│
+├── 7. Lưu toàn bộ dữ liệu vào file (Backup All)
+└── 0. Thoát chương trình
+
+
+
+1.1.1
+1.1.3
+1.2.2
+1.3
+2.3
+

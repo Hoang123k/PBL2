@@ -16,14 +16,14 @@ void Kho::show() const
 {
     cout << "Số lượng hàng hóa hiện tại trong kho: " << this->soluonghang << endl;
     cout << left
-         << setw(10) << "Mã hàng"
-         << setw(22) << "Tên hàng"
-         << setw(20) << "Loại hàng"
-         << setw(15) << "Đơn vị tính"
-         << setw(12) << "Số lượng"
-         << setw(10) << "Đơn giá"
-         << setw(15) << "Thuộc tính" << endl;
-    cout << string(99, '-') << endl;
+         << setw(12) << "Mã hàng"
+         << setw(24) << "Tên hàng"
+         << setw(23) << "Loại hàng"
+         << setw(20) << "Đơn vị tính"
+         << setw(17) << "Số lượng"
+         << setw(13) << "Đơn giá"
+         << setw(18) << "Thuộc tính" << endl;
+    cout << string(104, '-') << endl;
     for (int i = 0; i < this->kho.Size(); i++)
     {
         this->kho[i]->show();

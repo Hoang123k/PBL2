@@ -134,11 +134,11 @@ void Phieunhap::show() const
          << "Ngày nhập: " << this->getngay() << endl
          << "Số lượng hàng hóa trong phiếu: " << this->getsoluong() << endl;
     cout << left
-         << setw(12) << "Ma Hang"
-         << setw(12) << "Ma NCC"
+         << setw(10) << "Ma Hang"
+         << setw(10) << "Ma NCC"
          << setw(15) << "So Luong"
          << setw(15) << "Don Gia"
-         << setw(25) << "Thành Tiền" << endl;
+         << setw(15) << "Thành Tiền" << endl;
     cout << string(65, '-') << endl;
 
     for (int i = 0; i < this->PN.Size(); i++)
@@ -495,7 +495,7 @@ void Phieunhap::update(Kho &kho, qlncc &ql)
         getline(cin, mancc);
         if (mancc.empty())
             break;
-        if (ql.get_index_mancc(mancc)!= -1)
+        if (ql.get_index_mancc(mancc) != -1)
             break;
         cout << "[Lỗi] Mã nhà cung cấp không tồn tại" << endl;
     }
@@ -621,7 +621,7 @@ void Phieunhap::deleteByMaHang(const string &mahang, Kho &kho, Dsphieunhap &ds)
         this->soluonghh = static_cast<int>(this->PN.Size());
         if (ds.get_index_maphieu(this->getmaphieu()) != -1)
             ds.getdsPN()[ds.get_index_maphieu(this->getmaphieu())].setsoluong(ds.getdsPN()[ds.get_index_maphieu(this->getmaphieu())].getsoluong() - 1);
-    
+
         this->save_PN = 0;
         cout << "[OK] Đã xóa hàng hóa với mã: " << ma_upper << endl;
     }

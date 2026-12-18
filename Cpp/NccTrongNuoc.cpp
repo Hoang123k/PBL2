@@ -23,7 +23,7 @@ void NccTrongNuoc::show() const
          << setw(15) << this->sdtncc
          << setw(25) << this->diachincc
          << setw(15) << this->masothue
-         << setw(20) << this->tinhthanh << endl;
+         << this->tinhthanh << endl;
 }
 string NccTrongNuoc::getmasothue() const
 {

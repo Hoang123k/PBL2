@@ -73,18 +73,18 @@ void qlncc::show() const
     cout << "So luong nha cung cap: " << this->soluong_ncc << endl;
     cout << string(110, '-') << endl;
     cout << left
-         << setw(6) << "Loại"
-         << setw(10) << "Mã NCC"
-         << setw(32) << "Tên NCC"
+         << setw(8) << "Loại"
+         << setw(11) << "Mã NCC"
+         << setw(33) << "Tên NCC"
          << setw(15) << "SDT"
-         << setw(25) << "Địa chỉ"
-         << setw(15) << "Thông tin thêm" << endl;
-    cout << string(110, '-') << endl;
+         << setw(30) << "Địa chỉ"
+         << setw(17) << "Thông tin thêm" << endl;
+    cout << string(105, '-') << endl;
     for (int i = 0; i < ql_ncc.Size(); i++)
     {
         ql_ncc[i]->show();
     }
-    cout << string(110, '=') << endl;
+    cout << string(105, '=') << endl;
 }
 void qlncc::add(const string &mancc)
 {
@@ -113,7 +113,7 @@ void qlncc::add(const string &mancc)
 
     this->ql_ncc.push_back(move(ncc_moi));
     this->soluong_ncc = static_cast<int>(this->ql_ncc.Size());
-    this->sortByMaNCC(this->ql_ncc, 0 , this->ql_ncc.Size()-1);
+    this->sortByMaNCC(this->ql_ncc, 0, this->ql_ncc.Size() - 1);
     this->save_Ncc = 0;
     cout << "[OK] Đã tạo nhà cung cấp \"" << mancc << "\" vào hệ thống.\n";
 }
@@ -175,7 +175,7 @@ void qlncc::sortByMaNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
         int pi = i + 1;
         sortByMaNCC(list_ncc, low, pi - 1);
         sortByMaNCC(list_ncc, pi + 1, high);
-        this->sort_ma=1;
+        this->sort_ma = 1;
         this->save_Ncc = 0;
     }
 }
@@ -189,7 +189,7 @@ void qlncc::sortByTenNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
         int i = low - 1;
         for (int j = low; j < high; j++)
         {
-            if (list_ncc[j]->gettenncc() < pivot)
+            if (toLowerCase(list_ncc[j]->gettenncc()) < pivot)
             {
                 i++;
                 swap(list_ncc[i], list_ncc[j]);
@@ -199,7 +199,7 @@ void qlncc::sortByTenNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high)
         int pi = i + 1;
         sortByTenNCC(list_ncc, low, pi - 1);
         sortByTenNCC(list_ncc, pi + 1, high);
-        this->sort_ma=0;
+        this->sort_ma = 0;
         this->save_Ncc = 0;
     }
 }
@@ -207,11 +207,11 @@ void qlncc::sortByLoaiNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high
 {
     if (low < high)
     {
-        string pivot =  toLowerCase(list_ncc[high]->getloai());
+        string pivot = toLowerCase(list_ncc[high]->getloai());
         int i = low - 1;
         for (int j = low; j < high; j++)
         {
-            if (list_ncc[j]->getloai() < pivot)
+            if (toLowerCase(list_ncc[j]->getloai()) < pivot)
             {
                 i++;
                 swap(list_ncc[i], list_ncc[j]);
@@ -222,7 +222,7 @@ void qlncc::sortByLoaiNCC(MyVector<unique_ptr<Ncc>> &list_ncc, int low, int high
         sortByLoaiNCC(list_ncc, low, pi - 1);
         sortByLoaiNCC(list_ncc, pi + 1, high);
         this->save_Ncc = 0;
-        this->sort_ma=0;
+        this->sort_ma = 0;
     }
 }
 void qlncc::searchByMaNCC(const string &ma) const

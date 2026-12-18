@@ -13,6 +13,7 @@ inline void NCC_function(qlncc &ql, int choice)
     switch (choice)
     {
     case 1:
+        clear_display();
         ql.show();
         break;
 
@@ -22,13 +23,14 @@ inline void NCC_function(qlncc &ql, int choice)
         string ma;
         cout << "Nhập mã nhà cung cấp mới: ";
         getline(cin, ma);
-        while(true)
+        while (true)
         {
             ma = toUpperString(ma);
-            if(ql.get_index_mancc(ma) == -1) break;
+            if (ql.get_index_mancc(ma) == -1)
+                break;
             cout << "Mã nhà cung cấp đã tồn tại" << endl;
             cout << "Nhập lại mã nhà cung cấp mới: ";
-            getline(cin,ma);
+            getline(cin, ma);
         }
         ql.add(ma);
         break;
@@ -43,6 +45,7 @@ inline void NCC_function(qlncc &ql, int choice)
         clear_display();
         while (true)
         {
+            clear_display();
             menu_NCC_Sort();
             if (!readInt("Nhập lựa chọn sắp xếp: ", subChoice))
             {
@@ -59,7 +62,7 @@ inline void NCC_function(qlncc &ql, int choice)
                 ql.sortByTenNCC(ql.getql_ncc(), 0, static_cast<int>(ql.getql_ncc().Size()) - 1);
                 break;
             case 3:
-                ql.sortByLoaiNCC(ql.getql_ncc(),0 ,static_cast<int>(ql.getql_ncc().Size()) -1);
+                ql.sortByLoaiNCC(ql.getql_ncc(), 0, static_cast<int>(ql.getql_ncc().Size()) - 1);
                 break;
             case 0:
                 return;
@@ -67,6 +70,7 @@ inline void NCC_function(qlncc &ql, int choice)
                 cout << "[lỗi] Lựa chọn không hợp lệ.\n";
                 return;
             }
+            clear_display();
             ql.show();
             break;
         }
@@ -118,7 +122,7 @@ inline void NCC_function(qlncc &ql, int choice)
                 cout << "[Lỗi]Lựa chọn tìm kiếm không hợp lệ.\n";
                 return;
             }
-            ql.show();
+            // ql.show();
             break;
         }
         break;
@@ -134,6 +138,7 @@ inline void NCC_function(qlncc &ql, int choice)
     }
 
     case 7:
+        clear_display();
         luufile(ql, "Data\\ncc.txt");
         break;
     case 0:

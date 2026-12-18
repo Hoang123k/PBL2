@@ -395,11 +395,6 @@ void Dsphieunhap::searchByMaPhieu(const string &ma) const
         string currentMa = toLowerCase_DS(this->dsPN[i].getmaphieu());
         if (currentMa.find(searchMa) != string::npos)
         {
-            if (!found)
-            {
-                cout << left << setw(15) << "Ma Phieu" << setw(15) << "Ngay Nhap" << setw(15) << "So Luong" << endl;
-                cout << string(45, '-') << endl;
-            }
             this->dsPN[i].show();
             found = true;
         }
@@ -502,9 +497,9 @@ void Dsphieunhap::ncc_biggest(qlncc &n)
     if (ds_index.Size() == 1)
     {
         cout << "Nhà cung cấp lớn nhất: " << endl;
-        cout << left << setw(10) << "Mã NCC: "
-             << setw(32) << "Tên NCC: "
-             << setw(15) << "Mã số thuế: " << endl;
+        cout << left << setw(11) << "Mã NCC: "
+             << setw(33) << "Tên NCC: "
+             << setw(20) << "Mã số thuế: " << endl;
 
         cout << left << setw(10) << n.getql_ncc()[ds_index[0]]->getmancc()
              << setw(32) << n.getql_ncc()[ds_index[0]]->gettenncc()
@@ -513,9 +508,9 @@ void Dsphieunhap::ncc_biggest(qlncc &n)
         return;
     }
     cout << "Danh sách các nhà cung cấp lớn nhất: " << endl;
-    cout << left << setw(10) << "Mã NCC: "
-         << setw(32) << "Tên NCC: "
-         << setw(15) << "Mã số thuế: " << endl;
+    cout << left << setw(11) << "Mã NCC: "
+         << setw(33) << "Tên NCC: "
+         << setw(20) << "Mã số thuế: " << endl;
     for (int i = 0; i < ds_index.Size(); i++)
     {
         cout << left << setw(10) << n.getql_ncc()[ds_index[i]]->getmancc()
@@ -847,10 +842,10 @@ void Dsphieunhap::tk_TanSuatVaGiaTB()
 
     clear_display();
     cout << string(75, '=') << "\n";
-    cout << left << setw(15) << "Mã Hàng"
-         << setw(20) << "Tần suất nhập"
-         << setw(20) << "Tổng SL nhập"
-         << setw(20) << "Giá nhập TB" << "\n";
+    cout << left << setw(17) << "Mã Hàng"
+         << setw(26) << "Tần suất nhập"
+         << setw(24) << "Tổng SL nhập"
+         << setw(23) << "Giá nhập TB" << "\n";
     cout << string(75, '-') << "\n";
 
     for (int k = 0; k < listTK.Size(); k++)
